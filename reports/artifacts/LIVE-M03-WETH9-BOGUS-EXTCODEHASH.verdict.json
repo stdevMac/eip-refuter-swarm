@@ -1,0 +1,59 @@
+{
+  "counterexample": {
+    "details": {
+      "opcode_in_executable_code": false,
+      "target_opcode": "EXTCODEHASH"
+    },
+    "failed_level": "L1_live_binding_reachability",
+    "summary": "Target opcode 'EXTCODEHASH' not present in executable bytecode"
+  },
+  "eip": "EIP-8298",
+  "evaluated_at_utc": "2026-12-07T14:41:17Z",
+  "evidence_meta": {
+    "backend_name": "foundry",
+    "breakage_class": "EXTCODEHASH_MUTATION",
+    "divergence_kind": null,
+    "is_real_evm": true,
+    "pinned_block": 26578305,
+    "proof_artifact": "reports/artifacts/LIVE-M03-WETH9-BOGUS-EXTCODEHASH.proof.json",
+    "target_address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "target_source": "mainnet"
+  },
+  "finding_id": "LIVE-M03-WETH9-BOGUS-EXTCODEHASH",
+  "gate_action": "AUTO_REJECT",
+  "highest_level_passed": "L0",
+  "ladder": {
+    "L0_schema_hygiene": {
+      "reason": "Valid schema, pinned block 26578305",
+      "status": "PASS"
+    },
+    "L1_live_binding_reachability": {
+      "reason": "Target opcode 'EXTCODEHASH' not present in executable bytecode",
+      "status": "FAIL"
+    },
+    "L2_real_evm_trace": {
+      "reason": "Expected EIP surface opcode 'EXTCODEHASH' never executed in live EVM trace (observed hits: ['SLOAD', 'SSTORE'])",
+      "status": "FAIL"
+    },
+    "L3_differential_eip_toggle": {
+      "reason": "No differential divergence between baseline (success=True, status=SUCCESS) and post-EIP (success=True, status=SUCCESS, trace_diverged=False); proof.divergence_observed.diverged=False",
+      "status": "FAIL"
+    },
+    "L4_determinism_and_mutant": {
+      "reason": "2x replay digests byte-identical; mutant control matched baseline digest",
+      "status": "PASS"
+    },
+    "L5_mainnet_or_cross_backend": {
+      "reason": "Live mainnet fork at pinned block 26578305 (0x871bbfb181...) verified via https://mainnet.gateway.tenderly.co",
+      "status": "PASS"
+    }
+  },
+  "proof_hash": "0x5dbb29f188b4b415f02d6ac6afbf31dd6bafade02b94405861d2926e55199bf2",
+  "refutation_codes": [
+    "DEAD_CODE_UNREACHABLE",
+    "EIP_SURFACE_NOT_EXECUTED",
+    "NO_DIVERGENCE_BEFORE_AFTER_TOGGLE"
+  ],
+  "schema_version": "1.0.0",
+  "verdict": "REFUTED"
+}

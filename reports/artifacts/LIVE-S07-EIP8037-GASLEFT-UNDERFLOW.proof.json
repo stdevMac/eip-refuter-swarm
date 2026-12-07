@@ -1,0 +1,141 @@
+{
+  "backend": {
+    "command_argv": [
+      "anvil",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "0",
+      "--accounts",
+      "1",
+      "--hardfork",
+      "osaka",
+      "--steps-tracing",
+      "--base-fee",
+      "0",
+      "--silent",
+      "--timestamp",
+      "1765108800",
+      "--chain-id",
+      "1"
+    ],
+    "engine_binary": "anvil",
+    "engine_version": "anvil Version: 1.5.1-stable",
+    "hardfork": "osaka",
+    "is_real_evm": true,
+    "name": "foundry"
+  },
+  "baseline_run": {
+    "gas_used": 53148,
+    "label": "pre_eip_baseline",
+    "return_data": "0x00000000000000000000000000000000000000000000000000000000000059d2",
+    "revert_reason": null,
+    "state_creation_ops": {
+      "code_deposit_bytes": 0,
+      "new_accounts_created": 0,
+      "sstore_zero_to_nonzero": 2,
+      "sstore_zero_to_nonzero_to_zero": 1
+    },
+    "state_diff_hash": "0xdc9067690da2a0c4326c960b4b9cd45a92f7ec8b3f7de183c6ccd339a17f09cf",
+    "status": "SUCCESS",
+    "success": true,
+    "trace_digest": "0x41e2cd7cb6219c426cbccc94654065a3b3e1bb702c5d3b5b05b47f223b67e87f",
+    "trace_hit_eip_opcodes": [
+      "GAS",
+      "SLOAD",
+      "SSTORE",
+      "STATICCALL"
+    ],
+    "trace_matched_selector": true,
+    "trace_reached_target": true,
+    "trace_step_count": 266
+  },
+  "breakage_class": "GASLEFT_UNDERFLOW_REFILL",
+  "call_binding": {
+    "calldata_sha256": "0x2bd32c7458aec5718f9faab1a2560702cc812ed005f662200c36b2a8714e50ce",
+    "caller": "0x1111111111111111111111111111111111111111",
+    "fixture_contract": "GasMeteredTransientWriter",
+    "origin": "0x1111111111111111111111111111111111111111",
+    "selector": "0x119af190"
+  },
+  "determinism_check": {
+    "baseline_digests": [
+      "0x41e2cd7cb6219c426cbccc94654065a3b3e1bb702c5d3b5b05b47f223b67e87f",
+      "0x41e2cd7cb6219c426cbccc94654065a3b3e1bb702c5d3b5b05b47f223b67e87f"
+    ],
+    "baseline_identical": true,
+    "eip_digests": [
+      "0x43ac5181a56f0c549c1529f7d4a8dece7011e968dbcf183e3af704e20a0696b9",
+      "0x43ac5181a56f0c549c1529f7d4a8dece7011e968dbcf183e3af704e20a0696b9"
+    ],
+    "eip_identical": true,
+    "repeat_runs": 2
+  },
+  "divergence_observed": {
+    "diverged": true,
+    "kind": "GASLEFT_UNDERFLOW",
+    "summary": "Baseline succeeded (gas=53148); EIP-8037 (GASLEFT_UNDERFLOW_REFILL) failed with status=REVERT reason='Panic(0x11)'"
+  },
+  "eip": "EIP-8037",
+  "eip_run": {
+    "gas_used": 71025,
+    "label": "post_eip_enabled",
+    "return_data": "0x4e487b710000000000000000000000000000000000000000000000000000000000000011",
+    "revert_reason": "Panic(0x11)",
+    "state_creation_ops": {
+      "code_deposit_bytes": 0,
+      "new_accounts_created": 0,
+      "sstore_zero_to_nonzero": 0,
+      "sstore_zero_to_nonzero_to_zero": 0
+    },
+    "state_diff_hash": "0x44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "status": "REVERT",
+    "success": false,
+    "trace_digest": "0x43ac5181a56f0c549c1529f7d4a8dece7011e968dbcf183e3af704e20a0696b9",
+    "trace_hit_eip_opcodes": [
+      "GAS",
+      "SLOAD",
+      "SSTORE",
+      "STATICCALL"
+    ],
+    "trace_matched_selector": true,
+    "trace_reached_target": true,
+    "trace_step_count": 266
+  },
+  "finding_id": "LIVE-S07-EIP8037-GASLEFT-UNDERFLOW",
+  "live_binding": {
+    "cbor_stripped_bytecode_len": 397,
+    "onchain_code_hash": "0xf3363b18e25e174ac428a6788aae1a8481d82eb5c0d4302a334a24affbc9d387",
+    "pinned_block": 0,
+    "pinned_block_hash": null,
+    "raw_bytecode_len": 450,
+    "rpc_url": null,
+    "source": "solidity_fixture",
+    "sourcify_match": null,
+    "target_address": "0x0000000000000000000000000000000000008038"
+  },
+  "mutant_control": {
+    "control_matches_baseline": true,
+    "control_trace_digest": "0x41e2cd7cb6219c426cbccc94654065a3b3e1bb702c5d3b5b05b47f223b67e87f",
+    "description": "Re-ran with EIP rule disabled (control lane) on real Foundry Anvil EVM",
+    "executed": true
+  },
+  "proof_hash": "0x75f12842673da5046707b22bbeef2e05203337635e1033ffce45c94e995d8c31",
+  "reachability": {
+    "cbor_metadata_stripped": true,
+    "dead_code_suspected": false,
+    "opcode_in_executable_code": true,
+    "opcode_in_raw_bytes": true,
+    "opcode_pcs": [
+      113,
+      187,
+      310
+    ],
+    "opcode_reachable_from_pc0": true,
+    "reachable_block_count": 23,
+    "selector_present_in_code": true,
+    "target_opcode": "GAS"
+  },
+  "repro_command": "eip-refuter verify --finding fixtures/replay/LIVE-S07-EIP8037-GASLEFT-UNDERFLOW.json",
+  "schema_version": "1.0.0"
+}

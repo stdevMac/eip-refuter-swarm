@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "finding_id": "LIVE-M10-MAINNET-EOA-EMPTY-CODE",
+  "title": "Mainnet empty-code EOA (0x...dead) negative control: must fail EMPTY_OR_MISMATCHED_CODEHASH",
+  "eip": "EIP-8141",
+  "breakage_class": "ORIGIN_SEMANTICS",
+  "claimed_effect": "BREAKS",
+  "claimed_impact": "HIGH",
+  "claimed_axes": "I3 T3 R3 recovery=none",
+  "target": {
+    "source": "mainnet",
+    "chain_id": 1,
+    "address": "0x000000000000000000000000000000000000dead",
+    "fixture_contract": null,
+    "pinned_block": 26578305,
+    "pinned_block_hash": "0x871bbfb1816af31134b5c8dc0451b23e98d3f899a355e82ed3dcc55a712c0aaf",
+    "runtime_bytecode": null,
+    "expected_code_hash": null
+  },
+  "call_spec": {
+    "function_signature": "withdraw(uint256)",
+    "selector": "0x2e1a7d4d",
+    "calldata": "0x2e1a7d4d0000000000000000000000000000000000000000000000000000000000000001",
+    "caller": "0x1111111111111111111111111111111111111111",
+    "origin": "0x1111111111111111111111111111111111111111",
+    "value_wei": "0",
+    "gas_limit": 200000,
+    "tx_gas_price_wei": "20000000000",
+    "setup_state_overrides": {},
+    "setup_calls": []
+  },
+  "eip_config": {
+    "mode": "DEFAULT",
+    "frame_caller": "0x00000000000000000000000000000000000000aa",
+    "adopt_source_bytecode": null,
+    "adopt_source_address": null,
+    "adopt_target_address": null,
+    "cpsb": 1530,
+    "gas_stipend": null,
+    "eip_gas_price_wei": null
+  },
+  "expected_divergence": {
+    "kind": "REVERT_ON_EIP",
+    "baseline_expect_success": true,
+    "eip_expect_success": false,
+    "expected_revert_selector_or_reason": null,
+    "expected_opcode_hit": "ORIGIN"
+  },
+  "provenance": {
+    "submitted_by": "live-tester",
+    "source_repo": "01-eip-refuter-swarm",
+    "submitted_at_utc": "2026-12-07T13:10:00Z"
+  }
+}

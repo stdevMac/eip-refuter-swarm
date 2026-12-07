@@ -1,0 +1,63 @@
+{
+  "counterexample": {
+    "details": {
+      "baseline_expect_success": false,
+      "baseline_success": true,
+      "eip_expect_success": true,
+      "eip_success": false,
+      "expected_kind": "SUCCEED_ON_EIP",
+      "expected_revert_selector_or_reason": "only EOA origin",
+      "observed_kind": "REVERT_ON_EIP",
+      "observed_revert_reason": null
+    },
+    "failed_level": "L3_differential_eip_toggle",
+    "summary": "Observed divergence kind 'REVERT_ON_EIP' != claimed expected_divergence.kind 'SUCCEED_ON_EIP'; baseline_run.success (True) != baseline_expect_success (False); eip_run.success (False) != eip_expect_success (True); SUCCEED_ON_EIP requires baseline success=false and eip success=true (got baseline=True, eip=False); Expected revert selector/reason 'only EOA origin' not found in revert_reason=None or return_data='0x0000000000000000000000000000000000000000000000000000000000000064'"
+  },
+  "eip": "EIP-8141",
+  "evaluated_at_utc": "2026-12-07T14:41:59Z",
+  "evidence_meta": {
+    "backend_name": "foundry",
+    "breakage_class": "ORIGIN_SEMANTICS",
+    "divergence_kind": "REVERT_ON_EIP",
+    "is_real_evm": true,
+    "pinned_block": 0,
+    "proof_artifact": "reports/artifacts/LIVE-N04-SYNTH-WRONG-DIVERGENCE.proof.json",
+    "target_address": "0x0000000000000000000000000000000000008141",
+    "target_source": "solidity_fixture"
+  },
+  "finding_id": "LIVE-N04-SYNTH-WRONG-DIVERGENCE",
+  "gate_action": "AUTO_REJECT",
+  "highest_level_passed": "L2",
+  "ladder": {
+    "L0_schema_hygiene": {
+      "reason": "Valid schema, source=solidity_fixture",
+      "status": "PASS"
+    },
+    "L1_live_binding_reachability": {
+      "reason": "Live codehash 0x8e41d82f45... verified (375B post-CBOR); CBOR stripped; opcode ORIGIN reachable across 26 CFG blocks",
+      "status": "PASS"
+    },
+    "L2_real_evm_trace": {
+      "reason": "Real EVM backend foundry (anvil Version: 1.5.1-stable) verified with non-zero trace steps and gas >= 21000; Target & selector reached; live trace executed EIP opcodes ['ORIGIN', 'SLOAD', 'SSTORE']",
+      "status": "PASS"
+    },
+    "L3_differential_eip_toggle": {
+      "reason": "Observed divergence kind 'REVERT_ON_EIP' != claimed expected_divergence.kind 'SUCCEED_ON_EIP'; baseline_run.success (True) != baseline_expect_success (False); eip_run.success (False) != eip_expect_success (True); SUCCEED_ON_EIP requires baseline success=false and eip success=true (got baseline=True, eip=False); Expected revert selector/reason 'only EOA origin' not found in revert_reason=None or return_data='0x0000000000000000000000000000000000000000000000000000000000000064'",
+      "status": "FAIL"
+    },
+    "L4_determinism_and_mutant": {
+      "reason": "2x replay digests byte-identical; mutant control matched baseline digest",
+      "status": "PASS"
+    },
+    "L5_mainnet_or_cross_backend": {
+      "reason": "Non-mainnet target (solidity_fixture); L0-L4 verified on real EVM, L5 cross-backend optional",
+      "status": "SKIPPED"
+    }
+  },
+  "proof_hash": "0xc5c67ad520e2eb3b2f989a0af2a68b12ee8e89795580529d2abfaed6fc4d65fd",
+  "refutation_codes": [
+    "DIVERGENCE_MISMATCHES_CLAIM"
+  ],
+  "schema_version": "1.0.0",
+  "verdict": "REFUTED"
+}

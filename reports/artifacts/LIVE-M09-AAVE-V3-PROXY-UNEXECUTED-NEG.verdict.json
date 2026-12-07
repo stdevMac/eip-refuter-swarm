@@ -1,0 +1,60 @@
+{
+  "counterexample": {
+    "details": {
+      "expected_opcode_hit": "EXTCODEHASH",
+      "observed_eip_opcodes": [
+        "SLOAD"
+      ]
+    },
+    "failed_level": "L2_real_evm_trace",
+    "summary": "Expected EIP surface opcode 'EXTCODEHASH' never executed in live EVM trace (observed hits: ['SLOAD'])"
+  },
+  "eip": "EIP-8298",
+  "evaluated_at_utc": "2026-12-07T14:41:52Z",
+  "evidence_meta": {
+    "backend_name": "foundry",
+    "breakage_class": "EXTCODEHASH_MUTATION",
+    "divergence_kind": null,
+    "is_real_evm": true,
+    "pinned_block": 26578305,
+    "proof_artifact": "reports/artifacts/LIVE-M09-AAVE-V3-PROXY-UNEXECUTED-NEG.proof.json",
+    "target_address": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+    "target_source": "mainnet"
+  },
+  "finding_id": "LIVE-M09-AAVE-V3-PROXY-UNEXECUTED-NEG",
+  "gate_action": "AUTO_REJECT",
+  "highest_level_passed": "L1",
+  "ladder": {
+    "L0_schema_hygiene": {
+      "reason": "Valid schema, pinned block 26578305",
+      "status": "PASS"
+    },
+    "L1_live_binding_reachability": {
+      "reason": "Live codehash 0x96107dc400... verified (2347B post-CBOR); CBOR stripped; opcode EXTCODEHASH reachable across 126 CFG blocks",
+      "status": "PASS"
+    },
+    "L2_real_evm_trace": {
+      "reason": "Expected EIP surface opcode 'EXTCODEHASH' never executed in live EVM trace (observed hits: ['SLOAD'])",
+      "status": "FAIL"
+    },
+    "L3_differential_eip_toggle": {
+      "reason": "No differential divergence between baseline (success=True, status=SUCCESS) and post-EIP (success=True, status=SUCCESS, trace_diverged=False); proof.divergence_observed.diverged=False",
+      "status": "FAIL"
+    },
+    "L4_determinism_and_mutant": {
+      "reason": "2x replay digests byte-identical; mutant control matched baseline digest",
+      "status": "PASS"
+    },
+    "L5_mainnet_or_cross_backend": {
+      "reason": "Live mainnet fork at pinned block 26578305 (0x871bbfb181...) verified via https://mainnet.gateway.tenderly.co",
+      "status": "PASS"
+    }
+  },
+  "proof_hash": "0xd886c55425bc8111274d4eabe8208eb6dee54719b7bad6ec7b4db7b642dc83d8",
+  "refutation_codes": [
+    "EIP_SURFACE_NOT_EXECUTED",
+    "NO_DIVERGENCE_BEFORE_AFTER_TOGGLE"
+  ],
+  "schema_version": "1.0.0",
+  "verdict": "REFUTED"
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "finding_id": "LIVE-M08-AAVE-V3-PROXY-EXTCODEHASH",
+  "title": "Mainnet AaveV3_Pool_Proxy upgradeTo(eoa) Address.isContract(EXTCODEHASH) flips from revert to success after EIP-8298 code adoption",
+  "eip": "EIP-8298",
+  "breakage_class": "EXTCODEHASH_MUTATION",
+  "claimed_effect": "DRIFTS",
+  "claimed_impact": "MEDIUM",
+  "claimed_axes": "I2 T2 R2 recovery=codehash-pinning",
+  "target": {
+    "source": "mainnet",
+    "chain_id": 1,
+    "address": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+    "fixture_contract": null,
+    "pinned_block": 26578305,
+    "pinned_block_hash": "0x871bbfb1816af31134b5c8dc0451b23e98d3f899a355e82ed3dcc55a712c0aaf",
+    "runtime_bytecode": null,
+    "expected_code_hash": "0x96107dc4006b4c7fecd1827cfb275ffeef31e6194cd50466f85f8eb24ccf2679"
+  },
+  "call_spec": {
+    "function_signature": "upgradeTo(address)",
+    "selector": "0x3659cfe6",
+    "calldata": "0x3659cfe60000000000000000000000000000000000000000000000000000000000008298",
+    "caller": "0x2f39d218133afab8f2b819b1066c7e434ad94e9e",
+    "origin": "0x2f39d218133afab8f2b819b1066c7e434ad94e9e",
+    "value_wei": "0",
+    "gas_limit": 300000,
+    "tx_gas_price_wei": "20000000000",
+    "setup_state_overrides": {},
+    "setup_calls": []
+  },
+  "eip_config": {
+    "mode": null,
+    "frame_caller": null,
+    "adopt_source_bytecode": null,
+    "adopt_source_address": null,
+    "adopt_target_address": "0x0000000000000000000000000000000000008298",
+    "cpsb": 1530,
+    "gas_stipend": null,
+    "eip_gas_price_wei": null,
+    "adopt_source_fixture": "AdoptableSubjectV1"
+  },
+  "expected_divergence": {
+    "kind": "SUCCEED_ON_EIP",
+    "baseline_expect_success": false,
+    "eip_expect_success": true,
+    "expected_revert_selector_or_reason": "Cannot set a proxy implementation to a non-contract address",
+    "expected_opcode_hit": "EXTCODEHASH"
+  },
+  "provenance": {
+    "submitted_by": "live-tester",
+    "source_repo": "01-eip-refuter-swarm",
+    "submitted_at_utc": "2026-12-07T13:10:00Z"
+  }
+}

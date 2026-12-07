@@ -1,0 +1,60 @@
+{
+  "counterexample": {
+    "details": {
+      "opcode_in_executable_code": false,
+      "opcode_in_raw_bytes": true,
+      "target_opcode": "ORIGIN"
+    },
+    "failed_level": "L1_live_binding_reachability",
+    "summary": "Opcode 'ORIGIN' appears only in CBOR metadata / non-executable bytes (0 executable occurrences)"
+  },
+  "eip": "EIP-8141",
+  "evaluated_at_utc": "2026-12-07T14:41:09Z",
+  "evidence_meta": {
+    "backend_name": "foundry",
+    "breakage_class": "ORIGIN_SEMANTICS",
+    "divergence_kind": null,
+    "is_real_evm": true,
+    "pinned_block": 26578305,
+    "proof_artifact": "reports/artifacts/LIVE-M01-USDC-PROXY-CBOR.proof.json",
+    "target_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "target_source": "mainnet"
+  },
+  "finding_id": "LIVE-M01-USDC-PROXY-CBOR",
+  "gate_action": "AUTO_REJECT",
+  "highest_level_passed": "L0",
+  "ladder": {
+    "L0_schema_hygiene": {
+      "reason": "Valid schema, pinned block 26578305",
+      "status": "PASS"
+    },
+    "L1_live_binding_reachability": {
+      "reason": "Opcode 'ORIGIN' appears only in CBOR metadata / non-executable bytes (0 executable occurrences)",
+      "status": "FAIL"
+    },
+    "L2_real_evm_trace": {
+      "reason": "Expected EIP surface opcode 'ORIGIN' never executed in live EVM trace (observed hits: ['DELEGATECALL', 'GAS', 'SLOAD'])",
+      "status": "FAIL"
+    },
+    "L3_differential_eip_toggle": {
+      "reason": "No differential divergence between baseline (success=False, status=REVERT) and post-EIP (success=False, status=REVERT, trace_diverged=True); proof.divergence_observed.diverged=False",
+      "status": "FAIL"
+    },
+    "L4_determinism_and_mutant": {
+      "reason": "2x replay digests byte-identical; mutant control matched baseline digest",
+      "status": "PASS"
+    },
+    "L5_mainnet_or_cross_backend": {
+      "reason": "Live mainnet fork at pinned block 26578305 (0x871bbfb181...) verified via https://mainnet.gateway.tenderly.co",
+      "status": "PASS"
+    }
+  },
+  "proof_hash": "0x9b678c710d6c6be43a01921582e26234bba003059cdc2335d8d65bcde4a5c8dd",
+  "refutation_codes": [
+    "CBOR_METADATA_FALSE_POSITIVE",
+    "EIP_SURFACE_NOT_EXECUTED",
+    "NO_DIVERGENCE_BEFORE_AFTER_TOGGLE"
+  ],
+  "schema_version": "1.0.0",
+  "verdict": "REFUTED"
+}

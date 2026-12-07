@@ -1,0 +1,67 @@
+{
+  "counterexample": {
+    "details": {
+      "cbor_stripped_bytecode_len": 0,
+      "onchain_code_hash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+      "opcode_in_executable_code": false,
+      "raw_bytecode_len": 0,
+      "selector": "0x2e1a7d4d",
+      "selector_present_in_code": false,
+      "target_opcode": "ORIGIN"
+    },
+    "failed_level": "L1_live_binding_reachability",
+    "summary": "Target address has EMPTY_CODE_HASH (EOA or selfdestructed account); raw_bytecode_len must be > 0, got 0; cbor_stripped_bytecode_len must be > 0, got 0; Target opcode 'ORIGIN' not present in executable bytecode; Call selector 0x2e1a7d4d not present in target executable bytecode"
+  },
+  "eip": "EIP-8141",
+  "evaluated_at_utc": "2026-12-07T14:41:58Z",
+  "evidence_meta": {
+    "backend_name": "foundry",
+    "breakage_class": "ORIGIN_SEMANTICS",
+    "divergence_kind": null,
+    "is_real_evm": true,
+    "pinned_block": 26578305,
+    "proof_artifact": "reports/artifacts/LIVE-M10-MAINNET-EOA-EMPTY-CODE.proof.json",
+    "target_address": "0x000000000000000000000000000000000000dead",
+    "target_source": "mainnet"
+  },
+  "finding_id": "LIVE-M10-MAINNET-EOA-EMPTY-CODE",
+  "gate_action": "AUTO_REJECT",
+  "highest_level_passed": "L0",
+  "ladder": {
+    "L0_schema_hygiene": {
+      "reason": "Valid schema, pinned block 26578305",
+      "status": "PASS"
+    },
+    "L1_live_binding_reachability": {
+      "reason": "Target address has EMPTY_CODE_HASH (EOA or selfdestructed account); raw_bytecode_len must be > 0, got 0; cbor_stripped_bytecode_len must be > 0, got 0; Target opcode 'ORIGIN' not present in executable bytecode; Call selector 0x2e1a7d4d not present in target executable bytecode",
+      "status": "FAIL"
+    },
+    "L2_real_evm_trace": {
+      "reason": "baseline_run.trace_step_count must be > 0 for real EVM execution, got 0; eip_run.trace_step_count must be > 0 for real EVM execution, got 0; baseline_run did not reach target contract; baseline_run did not match selector 0x2e1a7d4d in live EVM trace; eip_run did not reach target contract; eip_run did not match selector 0x2e1a7d4d in live EVM trace; Expected EIP surface opcode 'ORIGIN' never executed in live EVM trace (observed hits: [])",
+      "status": "FAIL"
+    },
+    "L3_differential_eip_toggle": {
+      "reason": "No differential divergence between baseline (success=True, status=SUCCESS) and post-EIP (success=True, status=SUCCESS, trace_diverged=False); proof.divergence_observed.diverged=False",
+      "status": "FAIL"
+    },
+    "L4_determinism_and_mutant": {
+      "reason": "2x replay digests byte-identical; mutant control matched baseline digest",
+      "status": "PASS"
+    },
+    "L5_mainnet_or_cross_backend": {
+      "reason": "Live mainnet fork at pinned block 26578305 (0x871bbfb181...) verified via https://mainnet.gateway.tenderly.co",
+      "status": "PASS"
+    }
+  },
+  "proof_hash": "0x86b3d35d5149c5c43876f48bf9bb49dc24ac473661cad9f22968838b54cc1ce1",
+  "refutation_codes": [
+    "EMPTY_OR_MISMATCHED_CODEHASH",
+    "DEAD_CODE_UNREACHABLE",
+    "BOGUS_SELECTOR_OR_UNREACHED_TARGET",
+    "MOCKED_OR_NON_EVM_BACKEND",
+    "EIP_SURFACE_NOT_EXECUTED",
+    "NO_DIVERGENCE_BEFORE_AFTER_TOGGLE"
+  ],
+  "schema_version": "1.0.0",
+  "verdict": "REFUTED"
+}

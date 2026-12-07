@@ -1,0 +1,48 @@
+{
+  "counterexample": null,
+  "eip": "EIP-8141",
+  "evaluated_at_utc": "2026-12-07T14:42:00Z",
+  "evidence_meta": {
+    "backend_name": "foundry",
+    "breakage_class": "GASPRICE_LOWER_BOUND",
+    "divergence_kind": "REVERT_ON_EIP",
+    "is_real_evm": true,
+    "pinned_block": 0,
+    "proof_artifact": "reports/artifacts/LIVE-S03-EIP8141-GASPRICE-LOWER-BOUND.proof.json",
+    "target_address": "0x0000000000000000000000000000000000008143",
+    "target_source": "solidity_fixture"
+  },
+  "finding_id": "LIVE-S03-EIP8141-GASPRICE-LOWER-BOUND",
+  "gate_action": "ALLOW_OPEN_WORK",
+  "highest_level_passed": "L4",
+  "ladder": {
+    "L0_schema_hygiene": {
+      "reason": "Valid schema, source=solidity_fixture",
+      "status": "PASS"
+    },
+    "L1_live_binding_reachability": {
+      "reason": "Live codehash 0xe7e4407253... verified (245B post-CBOR); CBOR stripped; opcode GASPRICE reachable across 19 CFG blocks",
+      "status": "PASS"
+    },
+    "L2_real_evm_trace": {
+      "reason": "Real EVM backend foundry (anvil Version: 1.5.1-stable) verified with non-zero trace steps and gas >= 21000; Target & selector reached; live trace executed EIP opcodes ['GASPRICE', 'SSTORE']",
+      "status": "PASS"
+    },
+    "L3_differential_eip_toggle": {
+      "reason": "Differential divergence confirmed (REVERT_ON_EIP): baseline=SUCCESS != post-EIP=REVERT",
+      "status": "PASS"
+    },
+    "L4_determinism_and_mutant": {
+      "reason": "2x replay digests byte-identical; mutant control matched baseline digest",
+      "status": "PASS"
+    },
+    "L5_mainnet_or_cross_backend": {
+      "reason": "Non-mainnet target (solidity_fixture); L0-L4 verified on real EVM, L5 cross-backend optional",
+      "status": "SKIPPED"
+    }
+  },
+  "proof_hash": "0xe818c571b97a4fd7749a2d8eed38dabe619ebc044b89ce0db6508fb39eca520f",
+  "refutation_codes": [],
+  "schema_version": "1.0.0",
+  "verdict": "SURVIVES"
+}

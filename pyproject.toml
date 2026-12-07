@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "eip-refuter-swarm"
+version = "0.1.0"
+description = "Adversarial EVM refutation swarm and L0-L5 verification ladder for EIP-8141, EIP-8298, and EIP-8037 contract breakage claims"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+eip-refuter = "cli.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src", "cli"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "live: tests requiring live Ethereum mainnet RPC / Sourcify access",
+]

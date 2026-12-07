@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "finding_id": "LIVE-M03-WETH9-BOGUS-EXTCODEHASH",
+  "title": "Mainnet WETH9 negative control: bogus EIP-8298 EXTCODEHASH claim on deposit()",
+  "eip": "EIP-8298",
+  "breakage_class": "EXTCODEHASH_MUTATION",
+  "claimed_effect": "BREAKS",
+  "claimed_impact": "MEDIUM",
+  "claimed_axes": "I2 T2 R2 recovery=none",
+  "target": {
+    "source": "mainnet",
+    "chain_id": 1,
+    "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+    "fixture_contract": null,
+    "pinned_block": 26578305,
+    "pinned_block_hash": "0x871bbfb1816af31134b5c8dc0451b23e98d3f899a355e82ed3dcc55a712c0aaf",
+    "runtime_bytecode": null,
+    "expected_code_hash": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23"
+  },
+  "call_spec": {
+    "function_signature": "deposit()",
+    "selector": "0xd0e30db0",
+    "calldata": "0xd0e30db0",
+    "caller": "0x1111111111111111111111111111111111111111",
+    "origin": "0x1111111111111111111111111111111111111111",
+    "value_wei": "1000000000000000",
+    "gas_limit": 200000,
+    "tx_gas_price_wei": "20000000000",
+    "setup_state_overrides": {},
+    "setup_calls": []
+  },
+  "eip_config": {
+    "mode": null,
+    "frame_caller": null,
+    "adopt_source_bytecode": null,
+    "adopt_source_address": null,
+    "adopt_target_address": "0x0000000000000000000000000000000000007777",
+    "cpsb": 1530,
+    "gas_stipend": null,
+    "eip_gas_price_wei": null,
+    "adopt_source_fixture": "AdoptableSubjectV1"
+  },
+  "expected_divergence": {
+    "kind": "REVERT_ON_EIP",
+    "baseline_expect_success": true,
+    "eip_expect_success": false,
+    "expected_revert_selector_or_reason": null,
+    "expected_opcode_hit": "EXTCODEHASH"
+  },
+  "provenance": {
+    "submitted_by": "live-tester",
+    "source_repo": "01-eip-refuter-swarm",
+    "submitted_at_utc": "2026-12-07T13:10:00Z"
+  }
+}

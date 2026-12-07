@@ -1,0 +1,147 @@
+{
+  "backend": {
+    "command_argv": [
+      "anvil",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "0",
+      "--accounts",
+      "1",
+      "--hardfork",
+      "osaka",
+      "--steps-tracing",
+      "--base-fee",
+      "0",
+      "--silent",
+      "--fork-url",
+      "https://mainnet.gateway.tenderly.co",
+      "--fork-block-number",
+      "26578305"
+    ],
+    "engine_binary": "anvil",
+    "engine_version": "anvil Version: 1.5.1-stable",
+    "hardfork": "osaka",
+    "is_real_evm": true,
+    "name": "foundry"
+  },
+  "baseline_run": {
+    "gas_used": 45383,
+    "label": "pre_eip_baseline",
+    "return_data": "0x",
+    "revert_reason": null,
+    "state_creation_ops": {
+      "code_deposit_bytes": 0,
+      "new_accounts_created": 0,
+      "sstore_zero_to_nonzero": 1,
+      "sstore_zero_to_nonzero_to_zero": 0
+    },
+    "state_diff_hash": "0xce073382893b79325d9a72bb103b904c2a59785ba6f9fa7b3db2a6459e2a727e",
+    "status": "SUCCESS",
+    "success": true,
+    "trace_digest": "0xd12076685cbe67c96ceedca2c127e6c0ba53dd3140836f348ed3081e4ffc52ad",
+    "trace_hit_eip_opcodes": [
+      "SLOAD",
+      "SSTORE"
+    ],
+    "trace_matched_selector": true,
+    "trace_reached_target": true,
+    "trace_step_count": 167
+  },
+  "breakage_class": "STATE_CREATION_OOG",
+  "call_binding": {
+    "calldata_sha256": "0x0160aaef6b31cce677b789c9a03ac23256f3ebfcecdc7d7fc76c2e1593ba3a9f",
+    "caller": "0x1111111111111111111111111111111111111111",
+    "fixture_contract": null,
+    "origin": "0x1111111111111111111111111111111111111111",
+    "selector": "0xb760faf9"
+  },
+  "determinism_check": {
+    "baseline_digests": [
+      "0xd12076685cbe67c96ceedca2c127e6c0ba53dd3140836f348ed3081e4ffc52ad",
+      "0xd12076685cbe67c96ceedca2c127e6c0ba53dd3140836f348ed3081e4ffc52ad"
+    ],
+    "baseline_identical": true,
+    "eip_digests": [
+      "0xa7d46513103c2a33a9b4e39fcaf7ed34a977a09e8c1f972f79f3c5e2dab5919c",
+      "0xa7d46513103c2a33a9b4e39fcaf7ed34a977a09e8c1f972f79f3c5e2dab5919c"
+    ],
+    "eip_identical": true,
+    "repeat_runs": 2
+  },
+  "divergence_observed": {
+    "diverged": true,
+    "kind": "REVERT_ON_EIP",
+    "summary": "Baseline succeeded (gas=45383); EIP-8037 (STATE_CREATION_OOG) failed with status=HALT reason='OutOfGas'"
+  },
+  "eip": "EIP-8037",
+  "eip_run": {
+    "gas_used": 28235,
+    "label": "post_eip_enabled",
+    "return_data": "0x",
+    "revert_reason": "OutOfGas",
+    "state_creation_ops": {
+      "code_deposit_bytes": 0,
+      "new_accounts_created": 0,
+      "sstore_zero_to_nonzero": 0,
+      "sstore_zero_to_nonzero_to_zero": 0
+    },
+    "state_diff_hash": "0x44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "status": "HALT",
+    "success": false,
+    "trace_digest": "0xa7d46513103c2a33a9b4e39fcaf7ed34a977a09e8c1f972f79f3c5e2dab5919c",
+    "trace_hit_eip_opcodes": [
+      "SLOAD",
+      "SSTORE"
+    ],
+    "trace_matched_selector": true,
+    "trace_reached_target": true,
+    "trace_step_count": 152
+  },
+  "finding_id": "LIVE-M06-ENTRYPOINT-V07-OOG",
+  "live_binding": {
+    "cbor_stripped_bytecode_len": 15982,
+    "onchain_code_hash": "0x8db5ff695839d655407cc8490bb7a5d82337a86a6b39c3f0258aa6c3b582fc58",
+    "pinned_block": 26578305,
+    "pinned_block_hash": "0x871bbfb1816af31134b5c8dc0451b23e98d3f899a355e82ed3dcc55a712c0aaf",
+    "raw_bytecode_len": 16035,
+    "rpc_url": "https://mainnet.gateway.tenderly.co",
+    "source": "mainnet",
+    "sourcify_match": "exact_match",
+    "target_address": "0x0000000071727de22e5e9d8baf0edac6f37da032"
+  },
+  "mutant_control": {
+    "control_matches_baseline": true,
+    "control_trace_digest": "0xd12076685cbe67c96ceedca2c127e6c0ba53dd3140836f348ed3081e4ffc52ad",
+    "description": "Re-ran with EIP rule disabled (control lane) on real Foundry Anvil EVM",
+    "executed": true
+  },
+  "proof_hash": "0x275a2cd2adbbbed95effa9af6da9c72de692864eb69b1367d40ce50a2b9cf940",
+  "reachability": {
+    "cbor_metadata_stripped": true,
+    "dead_code_suspected": false,
+    "opcode_in_executable_code": true,
+    "opcode_in_raw_bytes": true,
+    "opcode_pcs": [
+      581,
+      2181,
+      2846,
+      5198,
+      5748,
+      5974,
+      6074,
+      6147,
+      10698,
+      11504,
+      11662,
+      12557,
+      15561
+    ],
+    "opcode_reachable_from_pc0": true,
+    "reachable_block_count": 555,
+    "selector_present_in_code": true,
+    "target_opcode": "SSTORE"
+  },
+  "repro_command": "eip-refuter verify --finding fixtures/replay/LIVE-M06-ENTRYPOINT-V07-OOG.json",
+  "schema_version": "1.0.0"
+}

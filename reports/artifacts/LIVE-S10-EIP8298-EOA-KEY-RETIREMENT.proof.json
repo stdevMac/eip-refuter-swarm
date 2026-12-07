@@ -1,0 +1,132 @@
+{
+  "backend": {
+    "command_argv": [
+      "anvil",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "0",
+      "--accounts",
+      "1",
+      "--hardfork",
+      "osaka",
+      "--steps-tracing",
+      "--base-fee",
+      "0",
+      "--silent",
+      "--timestamp",
+      "1765108800",
+      "--chain-id",
+      "1"
+    ],
+    "engine_binary": "anvil",
+    "engine_version": "anvil Version: 1.5.1-stable",
+    "hardfork": "osaka",
+    "is_real_evm": true,
+    "name": "foundry"
+  },
+  "baseline_run": {
+    "gas_used": 43550,
+    "label": "pre_eip_baseline",
+    "return_data": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "revert_reason": null,
+    "state_creation_ops": {
+      "code_deposit_bytes": 0,
+      "new_accounts_created": 0,
+      "sstore_zero_to_nonzero": 1,
+      "sstore_zero_to_nonzero_to_zero": 0
+    },
+    "state_diff_hash": "0xc27eaa2a8692879ed8155fa7de622310759f839f105a8517bead3333cd107107",
+    "status": "SUCCESS",
+    "success": true,
+    "trace_digest": "0x34e0cbd77515163de9f099ee008348484d60a6c3c0fef600252357c78ed1d2ae",
+    "trace_hit_eip_opcodes": [
+      "SLOAD",
+      "SSTORE"
+    ],
+    "trace_matched_selector": true,
+    "trace_reached_target": true,
+    "trace_step_count": 86
+  },
+  "breakage_class": "EOA_KEY_RETIREMENT_EIP3607",
+  "call_binding": {
+    "calldata_sha256": "0x144a2ee92f72a687595d54e3844228ce4e7279a3151a016c5c2a407368e4ada6",
+    "caller": "0x1111111111111111111111111111111111111111",
+    "fixture_contract": "BenignCounter",
+    "origin": "0x1111111111111111111111111111111111111111",
+    "selector": "0xd09de08a"
+  },
+  "determinism_check": {
+    "baseline_digests": [
+      "0x34e0cbd77515163de9f099ee008348484d60a6c3c0fef600252357c78ed1d2ae",
+      "0x34e0cbd77515163de9f099ee008348484d60a6c3c0fef600252357c78ed1d2ae"
+    ],
+    "baseline_identical": true,
+    "eip_digests": [
+      "0x22c447a9789803188e475cf1093663c58810e254771ad3f11f85f2c999e15b7c",
+      "0x22c447a9789803188e475cf1093663c58810e254771ad3f11f85f2c999e15b7c"
+    ],
+    "eip_identical": true,
+    "repeat_runs": 2
+  },
+  "divergence_observed": {
+    "diverged": true,
+    "kind": "REVERT_ON_EIP",
+    "summary": "Baseline succeeded (gas=43550); EIP-8298 (EOA_KEY_RETIREMENT_EIP3607) failed with status=REVERT reason='EIP-3607: origin has adopted code'"
+  },
+  "eip": "EIP-8298",
+  "eip_run": {
+    "gas_used": 23600,
+    "label": "post_eip_enabled",
+    "return_data": "0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000214549502d333630373a206f726967696e206861732061646f7074656420636f646500000000000000000000000000000000000000000000000000000000000000",
+    "revert_reason": "EIP-3607: origin has adopted code",
+    "state_creation_ops": {
+      "code_deposit_bytes": 0,
+      "new_accounts_created": 0,
+      "sstore_zero_to_nonzero": 0,
+      "sstore_zero_to_nonzero_to_zero": 0
+    },
+    "state_diff_hash": "0x44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "status": "REVERT",
+    "success": false,
+    "trace_digest": "0x22c447a9789803188e475cf1093663c58810e254771ad3f11f85f2c999e15b7c",
+    "trace_hit_eip_opcodes": [
+      "EXTCODESIZE"
+    ],
+    "trace_matched_selector": false,
+    "trace_reached_target": false,
+    "trace_step_count": 198
+  },
+  "finding_id": "LIVE-S10-EIP8298-EOA-KEY-RETIREMENT",
+  "live_binding": {
+    "cbor_stripped_bytecode_len": 144,
+    "onchain_code_hash": "0xe5bba88a8dc83006e4246dd668aa521ead767c0c5c80a78240b8a15765b96a91",
+    "pinned_block": 0,
+    "pinned_block_hash": null,
+    "raw_bytecode_len": 197,
+    "rpc_url": null,
+    "source": "solidity_fixture",
+    "sourcify_match": null,
+    "target_address": "0x000000000000000000000000000000000000829b"
+  },
+  "mutant_control": {
+    "control_matches_baseline": true,
+    "control_trace_digest": "0x34e0cbd77515163de9f099ee008348484d60a6c3c0fef600252357c78ed1d2ae",
+    "description": "Re-ran with EIP rule disabled (control lane) on real Foundry Anvil EVM",
+    "executed": true
+  },
+  "proof_hash": "0x54db486c13c4e67f4f7313f0298b09540ecd2be1e94509185e1a3519ecec1638",
+  "reachability": {
+    "cbor_metadata_stripped": true,
+    "dead_code_suspected": false,
+    "opcode_in_executable_code": false,
+    "opcode_in_raw_bytes": false,
+    "opcode_pcs": [],
+    "opcode_reachable_from_pc0": false,
+    "reachable_block_count": 13,
+    "selector_present_in_code": true,
+    "target_opcode": null
+  },
+  "repro_command": "eip-refuter verify --finding fixtures/replay/LIVE-S10-EIP8298-EOA-KEY-RETIREMENT.json",
+  "schema_version": "1.0.0"
+}

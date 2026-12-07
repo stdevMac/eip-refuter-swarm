@@ -1,0 +1,138 @@
+{
+  "backend": {
+    "command_argv": [
+      "anvil",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "0",
+      "--accounts",
+      "1",
+      "--hardfork",
+      "osaka",
+      "--steps-tracing",
+      "--base-fee",
+      "0",
+      "--silent",
+      "--timestamp",
+      "1765108800",
+      "--chain-id",
+      "1"
+    ],
+    "engine_binary": "anvil",
+    "engine_version": "anvil Version: 1.5.1-stable",
+    "hardfork": "osaka",
+    "is_real_evm": true,
+    "name": "foundry"
+  },
+  "baseline_run": {
+    "gas_used": 70718,
+    "label": "pre_eip_baseline",
+    "return_data": "0xd12571bd2d10e3a294d1a5173a3e15aba1cf48837751fa751b9a1361a356c11f",
+    "revert_reason": null,
+    "state_creation_ops": {
+      "code_deposit_bytes": 0,
+      "new_accounts_created": 0,
+      "sstore_zero_to_nonzero": 2,
+      "sstore_zero_to_nonzero_to_zero": 0
+    },
+    "state_diff_hash": "0x61c2def74dfa237996735c78dca54360fa88e7105459eca664b39b02c569d085",
+    "status": "SUCCESS",
+    "success": true,
+    "trace_digest": "0x8a7d924393e0bcb8805588792fdd42d91be8fc869eb52f58f24e705bfdbb8091",
+    "trace_hit_eip_opcodes": [
+      "EXTCODEHASH",
+      "SLOAD",
+      "SSTORE"
+    ],
+    "trace_matched_selector": true,
+    "trace_reached_target": true,
+    "trace_step_count": 153
+  },
+  "breakage_class": "DEFERRED_CODEHASH_READ",
+  "call_binding": {
+    "calldata_sha256": "0x9fb40227b1c473e65f730bb4f1ffd051724069c89875a6dcf2b26bd55a04afc1",
+    "caller": "0x1111111111111111111111111111111111111111",
+    "fixture_contract": "DeferredCodeHashChecker",
+    "origin": "0x1111111111111111111111111111111111111111",
+    "selector": "0x3c91e5d5"
+  },
+  "determinism_check": {
+    "baseline_digests": [
+      "0x8a7d924393e0bcb8805588792fdd42d91be8fc869eb52f58f24e705bfdbb8091",
+      "0x8a7d924393e0bcb8805588792fdd42d91be8fc869eb52f58f24e705bfdbb8091"
+    ],
+    "baseline_identical": true,
+    "eip_digests": [
+      "0x9d5fe69b4e769718b3ff4f5951025eb3c8ec13f15bbe8fc4f99de8ae6abf1a4d",
+      "0x9d5fe69b4e769718b3ff4f5951025eb3c8ec13f15bbe8fc4f99de8ae6abf1a4d"
+    ],
+    "eip_identical": true,
+    "repeat_runs": 2
+  },
+  "divergence_observed": {
+    "diverged": true,
+    "kind": "REVERT_ON_EIP",
+    "summary": "Baseline succeeded (gas=70718); EIP-8298 (DEFERRED_CODEHASH_READ) failed with status=REVERT reason='deferred codehash not yet committed'"
+  },
+  "eip": "EIP-8298",
+  "eip_run": {
+    "gas_used": 48592,
+    "label": "post_eip_enabled",
+    "return_data": "0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000023646566657272656420636f646568617368206e6f742079657420636f6d6d69747465640000000000000000000000000000000000000000000000000000000000",
+    "revert_reason": "deferred codehash not yet committed",
+    "state_creation_ops": {
+      "code_deposit_bytes": 0,
+      "new_accounts_created": 0,
+      "sstore_zero_to_nonzero": 0,
+      "sstore_zero_to_nonzero_to_zero": 0
+    },
+    "state_diff_hash": "0x44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "status": "REVERT",
+    "success": false,
+    "trace_digest": "0x9d5fe69b4e769718b3ff4f5951025eb3c8ec13f15bbe8fc4f99de8ae6abf1a4d",
+    "trace_hit_eip_opcodes": [
+      "EXTCODEHASH",
+      "SLOAD",
+      "SSTORE"
+    ],
+    "trace_matched_selector": true,
+    "trace_reached_target": true,
+    "trace_step_count": 139
+  },
+  "finding_id": "LIVE-S09-EIP8298-DEFERRED-CODEHASH",
+  "live_binding": {
+    "cbor_stripped_bytecode_len": 558,
+    "onchain_code_hash": "0x95a163ab4949ee8abb00789252b57c8a7714b8b506ba24af04d57e50f127c317",
+    "pinned_block": 0,
+    "pinned_block_hash": null,
+    "raw_bytecode_len": 611,
+    "rpc_url": null,
+    "source": "solidity_fixture",
+    "sourcify_match": null,
+    "target_address": "0x000000000000000000000000000000000000829a"
+  },
+  "mutant_control": {
+    "control_matches_baseline": true,
+    "control_trace_digest": "0x8a7d924393e0bcb8805588792fdd42d91be8fc869eb52f58f24e705bfdbb8091",
+    "description": "Re-ran with EIP rule disabled (control lane) on real Foundry Anvil EVM",
+    "executed": true
+  },
+  "proof_hash": "0xf52b1f5521945fdd03558c82eb320e79eaf9196925430d4a5f91b6bcb5802e1f",
+  "reachability": {
+    "cbor_metadata_stripped": true,
+    "dead_code_suspected": false,
+    "opcode_in_executable_code": true,
+    "opcode_in_raw_bytes": true,
+    "opcode_pcs": [
+      182,
+      400
+    ],
+    "opcode_reachable_from_pc0": true,
+    "reachable_block_count": 35,
+    "selector_present_in_code": true,
+    "target_opcode": "EXTCODEHASH"
+  },
+  "repro_command": "eip-refuter verify --finding fixtures/replay/LIVE-S09-EIP8298-DEFERRED-CODEHASH.json",
+  "schema_version": "1.0.0"
+}

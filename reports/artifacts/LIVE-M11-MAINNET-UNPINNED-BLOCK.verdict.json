@@ -1,0 +1,58 @@
+{
+  "counterexample": {
+    "details": {
+      "errors": [
+        "$.target.pinned_block: mainnet target requires integer pinned_block > 0, got None"
+      ]
+    },
+    "failed_level": "L0_schema_hygiene",
+    "summary": "$.target.pinned_block: mainnet target requires integer pinned_block > 0, got None"
+  },
+  "eip": "EIP-8141",
+  "evaluated_at_utc": "2026-12-07T14:41:58Z",
+  "evidence_meta": {
+    "backend_name": null,
+    "breakage_class": "ORIGIN_SEMANTICS",
+    "divergence_kind": null,
+    "is_real_evm": false,
+    "pinned_block": null,
+    "proof_artifact": null,
+    "target_address": "0x41675C099F32341bf84BFc5382aF534df5C7461a",
+    "target_source": "mainnet"
+  },
+  "finding_id": "LIVE-M11-MAINNET-UNPINNED-BLOCK",
+  "gate_action": "AUTO_REJECT",
+  "highest_level_passed": "NONE",
+  "ladder": {
+    "L0_schema_hygiene": {
+      "reason": "$.target.pinned_block: mainnet target requires integer pinned_block > 0, got None",
+      "status": "FAIL"
+    },
+    "L1_live_binding_reachability": {
+      "reason": "Blocked by L0_schema_hygiene failure",
+      "status": "SKIPPED"
+    },
+    "L2_real_evm_trace": {
+      "reason": "Blocked by L0_schema_hygiene failure",
+      "status": "SKIPPED"
+    },
+    "L3_differential_eip_toggle": {
+      "reason": "Blocked by L0_schema_hygiene failure",
+      "status": "SKIPPED"
+    },
+    "L4_determinism_and_mutant": {
+      "reason": "Blocked by L0_schema_hygiene failure",
+      "status": "SKIPPED"
+    },
+    "L5_mainnet_or_cross_backend": {
+      "reason": "Blocked by L0_schema_hygiene failure",
+      "status": "SKIPPED"
+    }
+  },
+  "proof_hash": null,
+  "refutation_codes": [
+    "UNPINNED_BLOCK"
+  ],
+  "schema_version": "1.0.0",
+  "verdict": "REFUTED"
+}

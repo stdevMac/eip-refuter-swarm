@@ -1,0 +1,134 @@
+{
+  "backend": {
+    "command_argv": [
+      "anvil",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "0",
+      "--accounts",
+      "1",
+      "--hardfork",
+      "osaka",
+      "--steps-tracing",
+      "--base-fee",
+      "0",
+      "--silent",
+      "--fork-url",
+      "https://mainnet.gateway.tenderly.co",
+      "--fork-block-number",
+      "26578305"
+    ],
+    "engine_binary": "anvil",
+    "engine_version": "anvil Version: 1.5.1-stable",
+    "hardfork": "osaka",
+    "is_real_evm": true,
+    "name": "foundry"
+  },
+  "baseline_run": {
+    "gas_used": 24388,
+    "label": "pre_eip_baseline",
+    "return_data": "0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000003b43616e6e6f742073657420612070726f787920696d706c656d656e746174696f6e20746f2061206e6f6e2d636f6e747261637420616464726573730000000000",
+    "revert_reason": "Cannot set a proxy implementation to a non-contract address",
+    "state_creation_ops": {
+      "code_deposit_bytes": 0,
+      "new_accounts_created": 0,
+      "sstore_zero_to_nonzero": 0,
+      "sstore_zero_to_nonzero_to_zero": 0
+    },
+    "state_diff_hash": "0x44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "status": "REVERT",
+    "success": false,
+    "trace_digest": "0x361fc3cef43b06e741c965ac9dce1cf75aba36f65a3d09e9ec6baaaf96a270cb",
+    "trace_hit_eip_opcodes": [
+      "EXTCODEHASH"
+    ],
+    "trace_matched_selector": true,
+    "trace_reached_target": true,
+    "trace_step_count": 163
+  },
+  "breakage_class": "EXTCODEHASH_MUTATION",
+  "call_binding": {
+    "calldata_sha256": "0x90f15eecd470fc0bbe4165d63dd586d56a06ef7e0b90621d7d3b6d0338c24c58",
+    "caller": "0x2f39d218133afab8f2b819b1066c7e434ad94e9e",
+    "fixture_contract": null,
+    "origin": "0x2f39d218133afab8f2b819b1066c7e434ad94e9e",
+    "selector": "0x3659cfe6"
+  },
+  "determinism_check": {
+    "baseline_digests": [
+      "0x361fc3cef43b06e741c965ac9dce1cf75aba36f65a3d09e9ec6baaaf96a270cb",
+      "0x361fc3cef43b06e741c965ac9dce1cf75aba36f65a3d09e9ec6baaaf96a270cb"
+    ],
+    "baseline_identical": true,
+    "eip_digests": [
+      "0x045e372b50afad637a98e73935236a4bf3111dda1adbe2695d638cfd2e0e47b1",
+      "0x045e372b50afad637a98e73935236a4bf3111dda1adbe2695d638cfd2e0e47b1"
+    ],
+    "eip_identical": true,
+    "repeat_runs": 2
+  },
+  "divergence_observed": {
+    "diverged": true,
+    "kind": "SUCCEED_ON_EIP",
+    "summary": "Baseline failed (status=REVERT, reason='Cannot set a proxy implementation to a non-contract address'); EIP-8298 (EXTCODEHASH_MUTATION) succeeded (gas=30460)"
+  },
+  "eip": "EIP-8298",
+  "eip_run": {
+    "gas_used": 30460,
+    "label": "post_eip_enabled",
+    "return_data": "0x",
+    "revert_reason": null,
+    "state_creation_ops": {
+      "code_deposit_bytes": 0,
+      "new_accounts_created": 0,
+      "sstore_zero_to_nonzero": 0,
+      "sstore_zero_to_nonzero_to_zero": 0
+    },
+    "state_diff_hash": "0x3f5606fa2659701c5602e8abf7dcb4889dc8f15206a8650a6be2149fa821b85e",
+    "status": "SUCCESS",
+    "success": true,
+    "trace_digest": "0x045e372b50afad637a98e73935236a4bf3111dda1adbe2695d638cfd2e0e47b1",
+    "trace_hit_eip_opcodes": [
+      "EXTCODEHASH",
+      "SSTORE"
+    ],
+    "trace_matched_selector": true,
+    "trace_reached_target": true,
+    "trace_step_count": 151
+  },
+  "finding_id": "LIVE-M08-AAVE-V3-PROXY-EXTCODEHASH",
+  "live_binding": {
+    "cbor_stripped_bytecode_len": 2347,
+    "onchain_code_hash": "0x96107dc4006b4c7fecd1827cfb275ffeef31e6194cd50466f85f8eb24ccf2679",
+    "pinned_block": 26578305,
+    "pinned_block_hash": "0x871bbfb1816af31134b5c8dc0451b23e98d3f899a355e82ed3dcc55a712c0aaf",
+    "raw_bytecode_len": 2400,
+    "rpc_url": "https://mainnet.gateway.tenderly.co",
+    "source": "mainnet",
+    "sourcify_match": "exact_match",
+    "target_address": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2"
+  },
+  "mutant_control": {
+    "control_matches_baseline": true,
+    "control_trace_digest": "0x361fc3cef43b06e741c965ac9dce1cf75aba36f65a3d09e9ec6baaaf96a270cb",
+    "description": "Re-ran with EIP rule disabled (control lane) on real Foundry Anvil EVM",
+    "executed": true
+  },
+  "proof_hash": "0xc4404732f3947148b582a7a9a0fa26488e470e406b446552d89ab5549956331d",
+  "reachability": {
+    "cbor_metadata_stripped": true,
+    "dead_code_suspected": false,
+    "opcode_in_executable_code": true,
+    "opcode_in_raw_bytes": true,
+    "opcode_pcs": [
+      1629
+    ],
+    "opcode_reachable_from_pc0": true,
+    "reachable_block_count": 126,
+    "selector_present_in_code": true,
+    "target_opcode": "EXTCODEHASH"
+  },
+  "repro_command": "eip-refuter verify --finding fixtures/replay/LIVE-M08-AAVE-V3-PROXY-EXTCODEHASH.json",
+  "schema_version": "1.0.0"
+}

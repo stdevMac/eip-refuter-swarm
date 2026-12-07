@@ -1,0 +1,137 @@
+{
+  "backend": {
+    "command_argv": [
+      "anvil",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "0",
+      "--accounts",
+      "1",
+      "--hardfork",
+      "osaka",
+      "--steps-tracing",
+      "--base-fee",
+      "0",
+      "--silent",
+      "--timestamp",
+      "1765108800",
+      "--chain-id",
+      "1"
+    ],
+    "engine_binary": "anvil",
+    "engine_version": "anvil Version: 1.5.1-stable",
+    "hardfork": "osaka",
+    "is_real_evm": true,
+    "name": "foundry"
+  },
+  "baseline_run": {
+    "gas_used": 65958,
+    "label": "pre_eip_baseline",
+    "return_data": "0x0000000000000000000000000000000000000000000000000000000000000064",
+    "revert_reason": null,
+    "state_creation_ops": {
+      "code_deposit_bytes": 0,
+      "new_accounts_created": 0,
+      "sstore_zero_to_nonzero": 2,
+      "sstore_zero_to_nonzero_to_zero": 0
+    },
+    "state_diff_hash": "0x38d54473e97450f72c3729658c742aec4e80be282d92ecccbf22767db57eca46",
+    "status": "SUCCESS",
+    "success": true,
+    "trace_digest": "0xc7882579c3992ba97501755e8f3bcba5799d9535ba8e030dcd42e49e35540d9e",
+    "trace_hit_eip_opcodes": [
+      "ORIGIN",
+      "SLOAD",
+      "SSTORE"
+    ],
+    "trace_matched_selector": true,
+    "trace_reached_target": true,
+    "trace_step_count": 139
+  },
+  "breakage_class": "ORIGIN_SEMANTICS",
+  "call_binding": {
+    "calldata_sha256": "0xa69982d486f0031875f420a813b692b639e127fcbcd0373eec75e5a833ae599a",
+    "caller": "0x1111111111111111111111111111111111111111",
+    "fixture_contract": "OriginGuardedVault",
+    "origin": "0x1111111111111111111111111111111111111111",
+    "selector": "0x2e1a7d4d"
+  },
+  "determinism_check": {
+    "baseline_digests": [
+      "0xc7882579c3992ba97501755e8f3bcba5799d9535ba8e030dcd42e49e35540d9e",
+      "0xc7882579c3992ba97501755e8f3bcba5799d9535ba8e030dcd42e49e35540d9e"
+    ],
+    "baseline_identical": true,
+    "eip_digests": [
+      "0x0bcbbf69ff9c825699f9d66f477f8c091ef7e1b2db64991f4b0fbb371b3872d4",
+      "0x0bcbbf69ff9c825699f9d66f477f8c091ef7e1b2db64991f4b0fbb371b3872d4"
+    ],
+    "eip_identical": true,
+    "repeat_runs": 2
+  },
+  "divergence_observed": {
+    "diverged": true,
+    "kind": "REVERT_ON_EIP",
+    "summary": "Baseline succeeded (gas=65958); EIP-8141 (ORIGIN_SEMANTICS) failed with status=REVERT reason='only EOA origin'"
+  },
+  "eip": "EIP-8141",
+  "eip_run": {
+    "gas_used": 25944,
+    "label": "post_eip_enabled",
+    "return_data": "0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000f6f6e6c7920454f41206f726967696e0000000000000000000000000000000000",
+    "revert_reason": "only EOA origin",
+    "state_creation_ops": {
+      "code_deposit_bytes": 0,
+      "new_accounts_created": 0,
+      "sstore_zero_to_nonzero": 0,
+      "sstore_zero_to_nonzero_to_zero": 0
+    },
+    "state_diff_hash": "0x44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "status": "REVERT",
+    "success": false,
+    "trace_digest": "0x0bcbbf69ff9c825699f9d66f477f8c091ef7e1b2db64991f4b0fbb371b3872d4",
+    "trace_hit_eip_opcodes": [
+      "ORIGIN"
+    ],
+    "trace_matched_selector": true,
+    "trace_reached_target": true,
+    "trace_step_count": 96
+  },
+  "finding_id": "LIVE-N04-SYNTH-WRONG-DIVERGENCE",
+  "live_binding": {
+    "cbor_stripped_bytecode_len": 375,
+    "onchain_code_hash": "0x8e41d82f4502ea696922fbe2e8e2a1e93ed40499d3ef3c87ff5898cb97f6a92b",
+    "pinned_block": 0,
+    "pinned_block_hash": null,
+    "raw_bytecode_len": 428,
+    "rpc_url": null,
+    "source": "solidity_fixture",
+    "sourcify_match": null,
+    "target_address": "0x0000000000000000000000000000000000008141"
+  },
+  "mutant_control": {
+    "control_matches_baseline": true,
+    "control_trace_digest": "0xc7882579c3992ba97501755e8f3bcba5799d9535ba8e030dcd42e49e35540d9e",
+    "description": "Re-ran with EIP rule disabled (control lane) on real Foundry Anvil EVM",
+    "executed": true
+  },
+  "proof_hash": "0xc5c67ad520e2eb3b2f989a0af2a68b12ee8e89795580529d2abfaed6fc4d65fd",
+  "reachability": {
+    "cbor_metadata_stripped": true,
+    "dead_code_suspected": false,
+    "opcode_in_executable_code": true,
+    "opcode_in_raw_bytes": true,
+    "opcode_pcs": [
+      96,
+      196,
+      279
+    ],
+    "opcode_reachable_from_pc0": true,
+    "reachable_block_count": 26,
+    "selector_present_in_code": true,
+    "target_opcode": "ORIGIN"
+  },
+  "repro_command": "eip-refuter verify --finding fixtures/replay/LIVE-N04-SYNTH-WRONG-DIVERGENCE.json",
+  "schema_version": "1.0.0"
+}

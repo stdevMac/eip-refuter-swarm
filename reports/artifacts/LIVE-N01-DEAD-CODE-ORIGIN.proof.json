@@ -1,0 +1,135 @@
+{
+  "backend": {
+    "command_argv": [
+      "anvil",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "0",
+      "--accounts",
+      "1",
+      "--hardfork",
+      "osaka",
+      "--steps-tracing",
+      "--base-fee",
+      "0",
+      "--silent",
+      "--timestamp",
+      "1765108800",
+      "--chain-id",
+      "1"
+    ],
+    "engine_binary": "anvil",
+    "engine_version": "anvil Version: 1.5.1-stable",
+    "hardfork": "osaka",
+    "is_real_evm": true,
+    "name": "foundry"
+  },
+  "baseline_run": {
+    "gas_used": 43561,
+    "label": "pre_eip_baseline",
+    "return_data": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "revert_reason": null,
+    "state_creation_ops": {
+      "code_deposit_bytes": 0,
+      "new_accounts_created": 0,
+      "sstore_zero_to_nonzero": 1,
+      "sstore_zero_to_nonzero_to_zero": 0
+    },
+    "state_diff_hash": "0x972c91c7b87388e2d5817a4e5417f360c1b96b7e877402409e9edf158dd53e42",
+    "status": "SUCCESS",
+    "success": true,
+    "trace_digest": "0xba931478dcb2f32958d9d185001a18daba411a258163018ebc57a34dbeaa6c63",
+    "trace_hit_eip_opcodes": [
+      "SLOAD",
+      "SSTORE"
+    ],
+    "trace_matched_selector": true,
+    "trace_reached_target": true,
+    "trace_step_count": 90
+  },
+  "breakage_class": "ORIGIN_SEMANTICS",
+  "call_binding": {
+    "calldata_sha256": "0x5daad5941c2fc63a8a2aca8011516592b4fb6952e1afae6228ee6a2d880ea523",
+    "caller": "0x1111111111111111111111111111111111111111",
+    "fixture_contract": "DeadCodeOriginContract",
+    "origin": "0x1111111111111111111111111111111111111111",
+    "selector": "0x5c36b186"
+  },
+  "determinism_check": {
+    "baseline_digests": [
+      "0xba931478dcb2f32958d9d185001a18daba411a258163018ebc57a34dbeaa6c63",
+      "0xba931478dcb2f32958d9d185001a18daba411a258163018ebc57a34dbeaa6c63"
+    ],
+    "baseline_identical": true,
+    "eip_digests": [
+      "0xba931478dcb2f32958d9d185001a18daba411a258163018ebc57a34dbeaa6c63",
+      "0xba931478dcb2f32958d9d185001a18daba411a258163018ebc57a34dbeaa6c63"
+    ],
+    "eip_identical": true,
+    "repeat_runs": 2
+  },
+  "divergence_observed": {
+    "diverged": false,
+    "kind": null,
+    "summary": "No behavioral divergence between Baseline and EIP-8141 (ORIGIN_SEMANTICS): both ended with status=SUCCESS and identical state_diff_hash & return_data"
+  },
+  "eip": "EIP-8141",
+  "eip_run": {
+    "gas_used": 47936,
+    "label": "post_eip_enabled",
+    "return_data": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "revert_reason": null,
+    "state_creation_ops": {
+      "code_deposit_bytes": 0,
+      "new_accounts_created": 0,
+      "sstore_zero_to_nonzero": 1,
+      "sstore_zero_to_nonzero_to_zero": 0
+    },
+    "state_diff_hash": "0x972c91c7b87388e2d5817a4e5417f360c1b96b7e877402409e9edf158dd53e42",
+    "status": "SUCCESS",
+    "success": true,
+    "trace_digest": "0xba931478dcb2f32958d9d185001a18daba411a258163018ebc57a34dbeaa6c63",
+    "trace_hit_eip_opcodes": [
+      "SLOAD",
+      "SSTORE"
+    ],
+    "trace_matched_selector": true,
+    "trace_reached_target": true,
+    "trace_step_count": 90
+  },
+  "finding_id": "LIVE-N01-DEAD-CODE-ORIGIN",
+  "live_binding": {
+    "cbor_stripped_bytecode_len": 224,
+    "onchain_code_hash": "0xbcd8b64dd35f7e20d75360379bdb6f432eb1f13383d31f1cffa7d6f062dba08d",
+    "pinned_block": 0,
+    "pinned_block_hash": null,
+    "raw_bytecode_len": 277,
+    "rpc_url": null,
+    "source": "solidity_fixture",
+    "sourcify_match": null,
+    "target_address": "0x0000000000000000000000000000000000008144"
+  },
+  "mutant_control": {
+    "control_matches_baseline": true,
+    "control_trace_digest": "0xba931478dcb2f32958d9d185001a18daba411a258163018ebc57a34dbeaa6c63",
+    "description": "Re-ran with EIP rule disabled (control lane) on real Foundry Anvil EVM",
+    "executed": true
+  },
+  "proof_hash": "0x72297de7babc5038dac3305e4fc41cbff2c35a5dc9ebe99729f6715dc4102374",
+  "reachability": {
+    "cbor_metadata_stripped": true,
+    "dead_code_suspected": false,
+    "opcode_in_executable_code": true,
+    "opcode_in_raw_bytes": true,
+    "opcode_pcs": [
+      91
+    ],
+    "opcode_reachable_from_pc0": true,
+    "reachable_block_count": 17,
+    "selector_present_in_code": true,
+    "target_opcode": "ORIGIN"
+  },
+  "repro_command": "eip-refuter verify --finding fixtures/replay/LIVE-N01-DEAD-CODE-ORIGIN.json",
+  "schema_version": "1.0.0"
+}

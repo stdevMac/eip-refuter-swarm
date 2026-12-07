@@ -1,0 +1,136 @@
+{
+  "backend": {
+    "command_argv": [
+      "anvil",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "0",
+      "--accounts",
+      "1",
+      "--hardfork",
+      "osaka",
+      "--steps-tracing",
+      "--base-fee",
+      "0",
+      "--silent",
+      "--timestamp",
+      "1765108800",
+      "--chain-id",
+      "1"
+    ],
+    "engine_binary": "anvil",
+    "engine_version": "anvil Version: 1.5.1-stable",
+    "hardfork": "osaka",
+    "is_real_evm": true,
+    "name": "foundry"
+  },
+  "baseline_run": {
+    "gas_used": 178228,
+    "label": "pre_eip_baseline",
+    "return_data": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "revert_reason": null,
+    "state_creation_ops": {
+      "code_deposit_bytes": 0,
+      "new_accounts_created": 0,
+      "sstore_zero_to_nonzero": 7,
+      "sstore_zero_to_nonzero_to_zero": 0
+    },
+    "state_diff_hash": "0x2f796c7c858eb2808adf4078302512ca31ebf951cecb01e6af502b3524662d8f",
+    "status": "SUCCESS",
+    "success": true,
+    "trace_digest": "0xef1a63521f9e33124ec5f2f5cfafb1de5d1e3b3eaa22b56b73d49ef2138cd536",
+    "trace_hit_eip_opcodes": [
+      "SLOAD",
+      "SSTORE"
+    ],
+    "trace_matched_selector": true,
+    "trace_reached_target": true,
+    "trace_step_count": 431
+  },
+  "breakage_class": "VERIFY_GAS_CAP",
+  "call_binding": {
+    "calldata_sha256": "0xf55ed12e9960e6505e41329a12be6723717e34bf9d64f7671ad5f4852a79826e",
+    "caller": "0x1111111111111111111111111111111111111111",
+    "fixture_contract": "VerifyStatefulAccount",
+    "origin": "0x1111111111111111111111111111111111111111",
+    "selector": "0x3e2e7c2f"
+  },
+  "determinism_check": {
+    "baseline_digests": [
+      "0xef1a63521f9e33124ec5f2f5cfafb1de5d1e3b3eaa22b56b73d49ef2138cd536",
+      "0xef1a63521f9e33124ec5f2f5cfafb1de5d1e3b3eaa22b56b73d49ef2138cd536"
+    ],
+    "baseline_identical": true,
+    "eip_digests": [
+      "0x6dd0d53020e60643ddac06da132c3122ea19b4a8cb5be898b8f2f48a51814e4d",
+      "0x6dd0d53020e60643ddac06da132c3122ea19b4a8cb5be898b8f2f48a51814e4d"
+    ],
+    "eip_identical": true,
+    "repeat_runs": 2
+  },
+  "divergence_observed": {
+    "diverged": true,
+    "kind": "REVERT_ON_EIP",
+    "summary": "Baseline succeeded (gas=178228); EIP-8141 (VERIFY_GAS_CAP) failed with status=HALT reason='OutOfGas'"
+  },
+  "eip": "EIP-8141",
+  "eip_run": {
+    "gas_used": 125517,
+    "label": "post_eip_enabled",
+    "return_data": "0x",
+    "revert_reason": "OutOfGas",
+    "state_creation_ops": {
+      "code_deposit_bytes": 0,
+      "new_accounts_created": 0,
+      "sstore_zero_to_nonzero": 0,
+      "sstore_zero_to_nonzero_to_zero": 0
+    },
+    "state_diff_hash": "0x44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "status": "HALT",
+    "success": false,
+    "trace_digest": "0x6dd0d53020e60643ddac06da132c3122ea19b4a8cb5be898b8f2f48a51814e4d",
+    "trace_hit_eip_opcodes": [
+      "SLOAD",
+      "SSTORE"
+    ],
+    "trace_matched_selector": true,
+    "trace_reached_target": true,
+    "trace_step_count": 293
+  },
+  "finding_id": "LIVE-S08-EIP8141-VERIFY-GAS-CAP",
+  "live_binding": {
+    "cbor_stripped_bytecode_len": 286,
+    "onchain_code_hash": "0x0c9de988927fa2bc16e4cf71ce54f5d0331ccdc896ab35499dee3b11d5b927ac",
+    "pinned_block": 0,
+    "pinned_block_hash": null,
+    "raw_bytecode_len": 339,
+    "rpc_url": null,
+    "source": "solidity_fixture",
+    "sourcify_match": null,
+    "target_address": "0x0000000000000000000000000000000000008145"
+  },
+  "mutant_control": {
+    "control_matches_baseline": true,
+    "control_trace_digest": "0xef1a63521f9e33124ec5f2f5cfafb1de5d1e3b3eaa22b56b73d49ef2138cd536",
+    "description": "Re-ran with EIP rule disabled (control lane) on real Foundry Anvil EVM",
+    "executed": true
+  },
+  "proof_hash": "0x6308c461a180e71914d67d0e07c8edda7e4836e4846e0232d140452670538e32",
+  "reachability": {
+    "cbor_metadata_stripped": true,
+    "dead_code_suspected": false,
+    "opcode_in_executable_code": true,
+    "opcode_in_raw_bytes": true,
+    "opcode_pcs": [
+      164,
+      210
+    ],
+    "opcode_reachable_from_pc0": true,
+    "reachable_block_count": 25,
+    "selector_present_in_code": true,
+    "target_opcode": "SSTORE"
+  },
+  "repro_command": "eip-refuter verify --finding fixtures/replay/LIVE-S08-EIP8141-VERIFY-GAS-CAP.json",
+  "schema_version": "1.0.0"
+}

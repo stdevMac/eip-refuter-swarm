@@ -1,0 +1,131 @@
+{
+  "backend": {
+    "command_argv": [
+      "anvil",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "0",
+      "--accounts",
+      "1",
+      "--hardfork",
+      "osaka",
+      "--steps-tracing",
+      "--base-fee",
+      "0",
+      "--silent",
+      "--timestamp",
+      "1765108800",
+      "--chain-id",
+      "1"
+    ],
+    "engine_binary": "anvil",
+    "engine_version": "anvil Version: 1.5.1-stable",
+    "hardfork": "osaka",
+    "is_real_evm": true,
+    "name": "foundry"
+  },
+  "baseline_run": {
+    "gas_used": 21231,
+    "label": "pre_eip_baseline",
+    "return_data": "0x",
+    "revert_reason": null,
+    "state_creation_ops": {
+      "code_deposit_bytes": 0,
+      "new_accounts_created": 0,
+      "sstore_zero_to_nonzero": 0,
+      "sstore_zero_to_nonzero_to_zero": 0
+    },
+    "state_diff_hash": "0x44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "status": "REVERT",
+    "success": false,
+    "trace_digest": "0x912c56d446eff8539ab206e57a305ae1fd8fa98f5e0cf227537285e1c6b5f489",
+    "trace_hit_eip_opcodes": [],
+    "trace_matched_selector": false,
+    "trace_reached_target": true,
+    "trace_step_count": 43
+  },
+  "breakage_class": "ORIGIN_SEMANTICS",
+  "call_binding": {
+    "calldata_sha256": "0xd2603f985f67262d07c9dadeedf1ab13905b24f87e36fbb5d4833a242ae4e6c9",
+    "caller": "0x1111111111111111111111111111111111111111",
+    "fixture_contract": "OriginGuardedVault",
+    "origin": "0x1111111111111111111111111111111111111111",
+    "selector": "0xbad0cafe"
+  },
+  "determinism_check": {
+    "baseline_digests": [
+      "0x912c56d446eff8539ab206e57a305ae1fd8fa98f5e0cf227537285e1c6b5f489",
+      "0x912c56d446eff8539ab206e57a305ae1fd8fa98f5e0cf227537285e1c6b5f489"
+    ],
+    "baseline_identical": true,
+    "eip_digests": [
+      "0x912c56d446eff8539ab206e57a305ae1fd8fa98f5e0cf227537285e1c6b5f489",
+      "0x912c56d446eff8539ab206e57a305ae1fd8fa98f5e0cf227537285e1c6b5f489"
+    ],
+    "eip_identical": true,
+    "repeat_runs": 2
+  },
+  "divergence_observed": {
+    "diverged": false,
+    "kind": null,
+    "summary": "No behavioral divergence between Baseline and EIP-8141 (ORIGIN_SEMANTICS): both ended with status=REVERT and identical state_diff_hash & return_data"
+  },
+  "eip": "EIP-8141",
+  "eip_run": {
+    "gas_used": 25538,
+    "label": "post_eip_enabled",
+    "return_data": "0x",
+    "revert_reason": null,
+    "state_creation_ops": {
+      "code_deposit_bytes": 0,
+      "new_accounts_created": 0,
+      "sstore_zero_to_nonzero": 0,
+      "sstore_zero_to_nonzero_to_zero": 0
+    },
+    "state_diff_hash": "0x44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "status": "REVERT",
+    "success": false,
+    "trace_digest": "0x912c56d446eff8539ab206e57a305ae1fd8fa98f5e0cf227537285e1c6b5f489",
+    "trace_hit_eip_opcodes": [],
+    "trace_matched_selector": false,
+    "trace_reached_target": true,
+    "trace_step_count": 43
+  },
+  "finding_id": "LIVE-N03-SYNTH-BOGUS-SELECTOR",
+  "live_binding": {
+    "cbor_stripped_bytecode_len": 375,
+    "onchain_code_hash": "0x8e41d82f4502ea696922fbe2e8e2a1e93ed40499d3ef3c87ff5898cb97f6a92b",
+    "pinned_block": 0,
+    "pinned_block_hash": null,
+    "raw_bytecode_len": 428,
+    "rpc_url": null,
+    "source": "solidity_fixture",
+    "sourcify_match": null,
+    "target_address": "0x0000000000000000000000000000000000008141"
+  },
+  "mutant_control": {
+    "control_matches_baseline": true,
+    "control_trace_digest": "0x912c56d446eff8539ab206e57a305ae1fd8fa98f5e0cf227537285e1c6b5f489",
+    "description": "Re-ran with EIP rule disabled (control lane) on real Foundry Anvil EVM",
+    "executed": true
+  },
+  "proof_hash": "0xd5888be1ca2da738974d569c0c05f2a5acf4cb5d414c5697b392f1451156488c",
+  "reachability": {
+    "cbor_metadata_stripped": true,
+    "dead_code_suspected": false,
+    "opcode_in_executable_code": true,
+    "opcode_in_raw_bytes": true,
+    "opcode_pcs": [
+      96,
+      196,
+      279
+    ],
+    "opcode_reachable_from_pc0": true,
+    "reachable_block_count": 26,
+    "selector_present_in_code": false,
+    "target_opcode": "ORIGIN"
+  },
+  "repro_command": "eip-refuter verify --finding fixtures/replay/LIVE-N03-SYNTH-BOGUS-SELECTOR.json",
+  "schema_version": "1.0.0"
+}

@@ -1,0 +1,134 @@
+{
+  "backend": {
+    "command_argv": [
+      "anvil",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "0",
+      "--accounts",
+      "1",
+      "--hardfork",
+      "osaka",
+      "--steps-tracing",
+      "--base-fee",
+      "0",
+      "--silent",
+      "--timestamp",
+      "1765108800",
+      "--chain-id",
+      "1"
+    ],
+    "engine_binary": "anvil",
+    "engine_version": "anvil Version: 1.5.1-stable",
+    "hardfork": "osaka",
+    "is_real_evm": true,
+    "name": "foundry"
+  },
+  "baseline_run": {
+    "gas_used": 43736,
+    "label": "pre_eip_baseline",
+    "return_data": "0x00000000000000000000000000000000000000000000000000038d7ea4c68000",
+    "revert_reason": null,
+    "state_creation_ops": {
+      "code_deposit_bytes": 0,
+      "new_accounts_created": 0,
+      "sstore_zero_to_nonzero": 1,
+      "sstore_zero_to_nonzero_to_zero": 0
+    },
+    "state_diff_hash": "0xdc018332517fef48b0d7e6ffe63fbf8240e3bebbe1087ebbeff20d3abcb412cf",
+    "status": "SUCCESS",
+    "success": true,
+    "trace_digest": "0x705dae76f6334da7abc2f8c3816b00c99f8fc247c665db01f1d4f816c7286081",
+    "trace_hit_eip_opcodes": [
+      "GASPRICE",
+      "SSTORE"
+    ],
+    "trace_matched_selector": true,
+    "trace_reached_target": true,
+    "trace_step_count": 115
+  },
+  "breakage_class": "GASPRICE_LOWER_BOUND",
+  "call_binding": {
+    "calldata_sha256": "0x2ac4c32c7e2414ab8bf5467d2ee74ea5e33f8a391025546af14280459ef1ee8e",
+    "caller": "0x1111111111111111111111111111111111111111",
+    "fixture_contract": "GasPriceRefundVault",
+    "origin": "0x1111111111111111111111111111111111111111",
+    "selector": "0x8df82800"
+  },
+  "determinism_check": {
+    "baseline_digests": [
+      "0x705dae76f6334da7abc2f8c3816b00c99f8fc247c665db01f1d4f816c7286081",
+      "0x705dae76f6334da7abc2f8c3816b00c99f8fc247c665db01f1d4f816c7286081"
+    ],
+    "baseline_identical": true,
+    "eip_digests": [
+      "0xa76838060a0cdfdfb66d080f90ad0c5ed406db06561c90d7d91fe3ebf36c80d4",
+      "0xa76838060a0cdfdfb66d080f90ad0c5ed406db06561c90d7d91fe3ebf36c80d4"
+    ],
+    "eip_identical": true,
+    "repeat_runs": 2
+  },
+  "divergence_observed": {
+    "diverged": true,
+    "kind": "REVERT_ON_EIP",
+    "summary": "Baseline succeeded (gas=43736); EIP-8141 (GASPRICE_LOWER_BOUND) failed with status=REVERT reason='gasprice too low'"
+  },
+  "eip": "EIP-8141",
+  "eip_run": {
+    "gas_used": 21674,
+    "label": "post_eip_enabled",
+    "return_data": "0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000010676173707269636520746f6f206c6f7700000000000000000000000000000000",
+    "revert_reason": "gasprice too low",
+    "state_creation_ops": {
+      "code_deposit_bytes": 0,
+      "new_accounts_created": 0,
+      "sstore_zero_to_nonzero": 0,
+      "sstore_zero_to_nonzero_to_zero": 0
+    },
+    "state_diff_hash": "0x44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "status": "REVERT",
+    "success": false,
+    "trace_digest": "0xa76838060a0cdfdfb66d080f90ad0c5ed406db06561c90d7d91fe3ebf36c80d4",
+    "trace_hit_eip_opcodes": [
+      "GASPRICE"
+    ],
+    "trace_matched_selector": true,
+    "trace_reached_target": true,
+    "trace_step_count": 123
+  },
+  "finding_id": "LIVE-S03-EIP8141-GASPRICE-LOWER-BOUND",
+  "live_binding": {
+    "cbor_stripped_bytecode_len": 245,
+    "onchain_code_hash": "0xe7e44072536e8e5cad7d04f2283b6a401ffc92da63b73f39e7406039a2355465",
+    "pinned_block": 0,
+    "pinned_block_hash": null,
+    "raw_bytecode_len": 298,
+    "rpc_url": null,
+    "source": "solidity_fixture",
+    "sourcify_match": null,
+    "target_address": "0x0000000000000000000000000000000000008143"
+  },
+  "mutant_control": {
+    "control_matches_baseline": true,
+    "control_trace_digest": "0x705dae76f6334da7abc2f8c3816b00c99f8fc247c665db01f1d4f816c7286081",
+    "description": "Re-ran with EIP rule disabled (control lane) on real Foundry Anvil EVM",
+    "executed": true
+  },
+  "proof_hash": "0xe818c571b97a4fd7749a2d8eed38dabe619ebc044b89ce0db6508fb39eca520f",
+  "reachability": {
+    "cbor_metadata_stripped": true,
+    "dead_code_suspected": false,
+    "opcode_in_executable_code": true,
+    "opcode_in_raw_bytes": true,
+    "opcode_pcs": [
+      93
+    ],
+    "opcode_reachable_from_pc0": true,
+    "reachable_block_count": 19,
+    "selector_present_in_code": true,
+    "target_opcode": "GASPRICE"
+  },
+  "repro_command": "eip-refuter verify --finding fixtures/replay/LIVE-S03-EIP8141-GASPRICE-LOWER-BOUND.json",
+  "schema_version": "1.0.0"
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "finding_id": "LIVE-M07-ENTRYPOINT-V07-AMPLE-GAS-NEG",
+  "title": "Mainnet ERC4337_EntryPoint_v07 depositTo() with ample 500k gas budget has no EIP-8037 breakage (negative control)",
+  "eip": "EIP-8037",
+  "breakage_class": "STATE_CREATION_OOG",
+  "claimed_effect": "BREAKS",
+  "claimed_impact": "LOW",
+  "claimed_axes": "I1 T1 R1 recovery=none",
+  "target": {
+    "source": "mainnet",
+    "chain_id": 1,
+    "address": "0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+    "fixture_contract": null,
+    "pinned_block": 26578305,
+    "pinned_block_hash": "0x871bbfb1816af31134b5c8dc0451b23e98d3f899a355e82ed3dcc55a712c0aaf",
+    "runtime_bytecode": null,
+    "expected_code_hash": "0x8db5ff695839d655407cc8490bb7a5d82337a86a6b39c3f0258aa6c3b582fc58"
+  },
+  "call_spec": {
+    "function_signature": "depositTo(address)",
+    "selector": "0xb760faf9",
+    "calldata": "0xb760faf9000000000000000000000000000000000000000000000000000000000000e803",
+    "caller": "0x1111111111111111111111111111111111111111",
+    "origin": "0x1111111111111111111111111111111111111111",
+    "value_wei": "1000000000000000",
+    "gas_limit": 500000,
+    "tx_gas_price_wei": "20000000000",
+    "setup_state_overrides": {},
+    "setup_calls": []
+  },
+  "eip_config": {
+    "mode": null,
+    "frame_caller": null,
+    "adopt_source_bytecode": null,
+    "adopt_source_address": null,
+    "adopt_target_address": null,
+    "cpsb": 1530,
+    "gas_stipend": null,
+    "eip_gas_price_wei": null
+  },
+  "expected_divergence": {
+    "kind": "REVERT_ON_EIP",
+    "baseline_expect_success": true,
+    "eip_expect_success": false,
+    "expected_revert_selector_or_reason": null,
+    "expected_opcode_hit": "SSTORE"
+  },
+  "provenance": {
+    "submitted_by": "live-tester",
+    "source_repo": "01-eip-refuter-swarm",
+    "submitted_at_utc": "2026-12-07T13:10:00Z"
+  }
+}

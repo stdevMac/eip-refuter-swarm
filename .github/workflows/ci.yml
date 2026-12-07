@@ -1,0 +1,41 @@
+name: Offline CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify-offline:
+    name: Foundry + Offline Pytest + OPEN_WORK Gate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Foundry toolchain
+        uses: foundry-rs/foundry-toolchain@v1
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.12 & sync dev dependencies
+        run: |
+          uv python install 3.12
+          uv sync --dev
+
+      - name: Run Foundry Solidity harness tests
+        run: forge test -vv
+
+      - name: Run offline Python & full-stack EVM integration tests
+        run: uv run pytest -v -m "not live"
+
+      - name: Enforce fail-closed OPEN_WORK.md cryptographic gate
+        run: |
+          uv run eip-refuter gate-open-work \
+            --check reports/OPEN_WORK.md \
+            --verdicts-dir reports/artifacts \
+            --require-proof-files

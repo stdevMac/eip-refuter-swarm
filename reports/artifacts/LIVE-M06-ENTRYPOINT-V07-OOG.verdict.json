@@ -1,0 +1,48 @@
+{
+  "counterexample": null,
+  "eip": "EIP-8037",
+  "evaluated_at_utc": "2026-12-07T14:41:35Z",
+  "evidence_meta": {
+    "backend_name": "foundry",
+    "breakage_class": "STATE_CREATION_OOG",
+    "divergence_kind": "REVERT_ON_EIP",
+    "is_real_evm": true,
+    "pinned_block": 26578305,
+    "proof_artifact": "reports/artifacts/LIVE-M06-ENTRYPOINT-V07-OOG.proof.json",
+    "target_address": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+    "target_source": "mainnet"
+  },
+  "finding_id": "LIVE-M06-ENTRYPOINT-V07-OOG",
+  "gate_action": "ALLOW_OPEN_WORK",
+  "highest_level_passed": "L5",
+  "ladder": {
+    "L0_schema_hygiene": {
+      "reason": "Valid schema, pinned block 26578305",
+      "status": "PASS"
+    },
+    "L1_live_binding_reachability": {
+      "reason": "Live codehash 0x8db5ff6958... verified (15982B post-CBOR); CBOR stripped; opcode SSTORE reachable across 555 CFG blocks",
+      "status": "PASS"
+    },
+    "L2_real_evm_trace": {
+      "reason": "Real EVM backend foundry (anvil Version: 1.5.1-stable) verified with non-zero trace steps and gas >= 21000; Target & selector reached; live trace executed EIP opcodes ['SLOAD', 'SSTORE']",
+      "status": "PASS"
+    },
+    "L3_differential_eip_toggle": {
+      "reason": "Differential divergence confirmed (REVERT_ON_EIP): baseline=SUCCESS != post-EIP=HALT",
+      "status": "PASS"
+    },
+    "L4_determinism_and_mutant": {
+      "reason": "2x replay digests byte-identical; mutant control matched baseline digest",
+      "status": "PASS"
+    },
+    "L5_mainnet_or_cross_backend": {
+      "reason": "Live mainnet fork at pinned block 26578305 (0x871bbfb181...) verified via https://mainnet.gateway.tenderly.co",
+      "status": "PASS"
+    }
+  },
+  "proof_hash": "0x275a2cd2adbbbed95effa9af6da9c72de692864eb69b1367d40ce50a2b9cf940",
+  "refutation_codes": [],
+  "schema_version": "1.0.0",
+  "verdict": "SURVIVES"
+}

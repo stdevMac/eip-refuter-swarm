@@ -1,0 +1,59 @@
+{
+  "counterexample": {
+    "details": {
+      "selector": "0xbad0cafe",
+      "selector_present_in_code": false
+    },
+    "failed_level": "L1_live_binding_reachability",
+    "summary": "Call selector 0xbad0cafe not present in target executable bytecode"
+  },
+  "eip": "EIP-8141",
+  "evaluated_at_utc": "2026-12-07T14:41:59Z",
+  "evidence_meta": {
+    "backend_name": "foundry",
+    "breakage_class": "ORIGIN_SEMANTICS",
+    "divergence_kind": null,
+    "is_real_evm": true,
+    "pinned_block": 0,
+    "proof_artifact": "reports/artifacts/LIVE-N03-SYNTH-BOGUS-SELECTOR.proof.json",
+    "target_address": "0x0000000000000000000000000000000000008141",
+    "target_source": "solidity_fixture"
+  },
+  "finding_id": "LIVE-N03-SYNTH-BOGUS-SELECTOR",
+  "gate_action": "AUTO_REJECT",
+  "highest_level_passed": "L0",
+  "ladder": {
+    "L0_schema_hygiene": {
+      "reason": "Valid schema, source=solidity_fixture",
+      "status": "PASS"
+    },
+    "L1_live_binding_reachability": {
+      "reason": "Call selector 0xbad0cafe not present in target executable bytecode",
+      "status": "FAIL"
+    },
+    "L2_real_evm_trace": {
+      "reason": "baseline_run did not match selector 0xbad0cafe in live EVM trace; eip_run did not match selector 0xbad0cafe in live EVM trace; Expected EIP surface opcode 'ORIGIN' never executed in live EVM trace (observed hits: [])",
+      "status": "FAIL"
+    },
+    "L3_differential_eip_toggle": {
+      "reason": "No differential divergence between baseline (success=False, status=REVERT) and post-EIP (success=False, status=REVERT, trace_diverged=False); proof.divergence_observed.diverged=False",
+      "status": "FAIL"
+    },
+    "L4_determinism_and_mutant": {
+      "reason": "2x replay digests byte-identical; mutant control matched baseline digest",
+      "status": "PASS"
+    },
+    "L5_mainnet_or_cross_backend": {
+      "reason": "Non-mainnet target (solidity_fixture); L0-L4 verified on real EVM, L5 cross-backend optional",
+      "status": "SKIPPED"
+    }
+  },
+  "proof_hash": "0xd5888be1ca2da738974d569c0c05f2a5acf4cb5d414c5697b392f1451156488c",
+  "refutation_codes": [
+    "BOGUS_SELECTOR_OR_UNREACHED_TARGET",
+    "EIP_SURFACE_NOT_EXECUTED",
+    "NO_DIVERGENCE_BEFORE_AFTER_TOGGLE"
+  ],
+  "schema_version": "1.0.0",
+  "verdict": "REFUTED"
+}

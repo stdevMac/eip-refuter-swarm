@@ -1,0 +1,61 @@
+{
+  "counterexample": {
+    "details": {
+      "expected_opcode_hit": "ORIGIN",
+      "observed_eip_opcodes": [
+        "SLOAD",
+        "SSTORE"
+      ]
+    },
+    "failed_level": "L2_real_evm_trace",
+    "summary": "Expected EIP surface opcode 'ORIGIN' never executed in live EVM trace (observed hits: ['SLOAD', 'SSTORE'])"
+  },
+  "eip": "EIP-8141",
+  "evaluated_at_utc": "2026-12-07T14:41:58Z",
+  "evidence_meta": {
+    "backend_name": "foundry",
+    "breakage_class": "ORIGIN_SEMANTICS",
+    "divergence_kind": null,
+    "is_real_evm": true,
+    "pinned_block": 0,
+    "proof_artifact": "reports/artifacts/LIVE-N01-DEAD-CODE-ORIGIN.proof.json",
+    "target_address": "0x0000000000000000000000000000000000008144",
+    "target_source": "solidity_fixture"
+  },
+  "finding_id": "LIVE-N01-DEAD-CODE-ORIGIN",
+  "gate_action": "AUTO_REJECT",
+  "highest_level_passed": "L1",
+  "ladder": {
+    "L0_schema_hygiene": {
+      "reason": "Valid schema, source=solidity_fixture",
+      "status": "PASS"
+    },
+    "L1_live_binding_reachability": {
+      "reason": "Live codehash 0xbcd8b64dd3... verified (224B post-CBOR); CBOR stripped; opcode ORIGIN reachable across 17 CFG blocks",
+      "status": "PASS"
+    },
+    "L2_real_evm_trace": {
+      "reason": "Expected EIP surface opcode 'ORIGIN' never executed in live EVM trace (observed hits: ['SLOAD', 'SSTORE'])",
+      "status": "FAIL"
+    },
+    "L3_differential_eip_toggle": {
+      "reason": "No differential divergence between baseline (success=True, status=SUCCESS) and post-EIP (success=True, status=SUCCESS, trace_diverged=False); proof.divergence_observed.diverged=False",
+      "status": "FAIL"
+    },
+    "L4_determinism_and_mutant": {
+      "reason": "2x replay digests byte-identical; mutant control matched baseline digest",
+      "status": "PASS"
+    },
+    "L5_mainnet_or_cross_backend": {
+      "reason": "Non-mainnet target (solidity_fixture); L0-L4 verified on real EVM, L5 cross-backend optional",
+      "status": "SKIPPED"
+    }
+  },
+  "proof_hash": "0x72297de7babc5038dac3305e4fc41cbff2c35a5dc9ebe99729f6715dc4102374",
+  "refutation_codes": [
+    "EIP_SURFACE_NOT_EXECUTED",
+    "NO_DIVERGENCE_BEFORE_AFTER_TOGGLE"
+  ],
+  "schema_version": "1.0.0",
+  "verdict": "REFUTED"
+}

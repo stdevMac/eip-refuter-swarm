@@ -1,0 +1,63 @@
+{
+  "counterexample": {
+    "details": {
+      "baseline_status": "SUCCESS",
+      "baseline_success": true,
+      "claimed_diverged": false,
+      "eip_status": "SUCCESS",
+      "eip_success": true,
+      "return_diverged": false,
+      "state_diverged": false,
+      "trace_diverged": false
+    },
+    "failed_level": "L3_differential_eip_toggle",
+    "summary": "No differential divergence between baseline (success=True, status=SUCCESS) and post-EIP (success=True, status=SUCCESS, trace_diverged=False); proof.divergence_observed.diverged=False"
+  },
+  "eip": "EIP-8037",
+  "evaluated_at_utc": "2026-12-07T14:41:58Z",
+  "evidence_meta": {
+    "backend_name": "foundry",
+    "breakage_class": "STATE_CREATION_OOG",
+    "divergence_kind": null,
+    "is_real_evm": true,
+    "pinned_block": 0,
+    "proof_artifact": "reports/artifacts/LIVE-N02-BENIGN-COUNTER.proof.json",
+    "target_address": "0x0000000000000000000000000000000000009999",
+    "target_source": "solidity_fixture"
+  },
+  "finding_id": "LIVE-N02-BENIGN-COUNTER",
+  "gate_action": "AUTO_REJECT",
+  "highest_level_passed": "L2",
+  "ladder": {
+    "L0_schema_hygiene": {
+      "reason": "Valid schema, source=solidity_fixture",
+      "status": "PASS"
+    },
+    "L1_live_binding_reachability": {
+      "reason": "Live codehash 0xe5bba88a8d... verified (144B post-CBOR); CBOR stripped; opcode SSTORE reachable across 13 CFG blocks",
+      "status": "PASS"
+    },
+    "L2_real_evm_trace": {
+      "reason": "Real EVM backend foundry (anvil Version: 1.5.1-stable) verified with non-zero trace steps and gas >= 21000; Target & selector reached; live trace executed EIP opcodes ['SLOAD', 'SSTORE']",
+      "status": "PASS"
+    },
+    "L3_differential_eip_toggle": {
+      "reason": "No differential divergence between baseline (success=True, status=SUCCESS) and post-EIP (success=True, status=SUCCESS, trace_diverged=False); proof.divergence_observed.diverged=False",
+      "status": "FAIL"
+    },
+    "L4_determinism_and_mutant": {
+      "reason": "2x replay digests byte-identical; mutant control matched baseline digest",
+      "status": "PASS"
+    },
+    "L5_mainnet_or_cross_backend": {
+      "reason": "Non-mainnet target (solidity_fixture); L0-L4 verified on real EVM, L5 cross-backend optional",
+      "status": "SKIPPED"
+    }
+  },
+  "proof_hash": "0x041c5328c85a5c5a870c9b5b31098cfbdb090daa7fd23364e157c8dbb19e453f",
+  "refutation_codes": [
+    "NO_DIVERGENCE_BEFORE_AFTER_TOGGLE"
+  ],
+  "schema_version": "1.0.0",
+  "verdict": "REFUTED"
+}

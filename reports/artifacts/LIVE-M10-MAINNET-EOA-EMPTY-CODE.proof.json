@@ -1,0 +1,127 @@
+{
+  "backend": {
+    "command_argv": [
+      "anvil",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "0",
+      "--accounts",
+      "1",
+      "--hardfork",
+      "osaka",
+      "--steps-tracing",
+      "--base-fee",
+      "0",
+      "--silent",
+      "--fork-url",
+      "https://mainnet.gateway.tenderly.co",
+      "--fork-block-number",
+      "26578305"
+    ],
+    "engine_binary": "anvil",
+    "engine_version": "anvil Version: 1.5.1-stable",
+    "hardfork": "osaka",
+    "is_real_evm": true,
+    "name": "foundry"
+  },
+  "baseline_run": {
+    "gas_used": 21510,
+    "label": "pre_eip_baseline",
+    "return_data": "0x",
+    "revert_reason": null,
+    "state_creation_ops": {
+      "code_deposit_bytes": 0,
+      "new_accounts_created": 0,
+      "sstore_zero_to_nonzero": 0,
+      "sstore_zero_to_nonzero_to_zero": 0
+    },
+    "state_diff_hash": "0x44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "status": "SUCCESS",
+    "success": true,
+    "trace_digest": "0xaec71849fc3c4dfd3f87b625ea2610d89f5a949ed28565cbea12ddfb7d4e3e55",
+    "trace_hit_eip_opcodes": [],
+    "trace_matched_selector": false,
+    "trace_reached_target": false,
+    "trace_step_count": 0
+  },
+  "breakage_class": "ORIGIN_SEMANTICS",
+  "call_binding": {
+    "calldata_sha256": "0xa5bfaf1321f1a280cb7410f548ed34fbf26f4d0551c332f1bb44a0d423ff00d1",
+    "caller": "0x1111111111111111111111111111111111111111",
+    "fixture_contract": null,
+    "origin": "0x1111111111111111111111111111111111111111",
+    "selector": "0x2e1a7d4d"
+  },
+  "determinism_check": {
+    "baseline_digests": [
+      "0xaec71849fc3c4dfd3f87b625ea2610d89f5a949ed28565cbea12ddfb7d4e3e55",
+      "0xaec71849fc3c4dfd3f87b625ea2610d89f5a949ed28565cbea12ddfb7d4e3e55"
+    ],
+    "baseline_identical": true,
+    "eip_digests": [
+      "0xaec71849fc3c4dfd3f87b625ea2610d89f5a949ed28565cbea12ddfb7d4e3e55",
+      "0xaec71849fc3c4dfd3f87b625ea2610d89f5a949ed28565cbea12ddfb7d4e3e55"
+    ],
+    "eip_identical": true,
+    "repeat_runs": 2
+  },
+  "divergence_observed": {
+    "diverged": false,
+    "kind": null,
+    "summary": "No behavioral divergence between Baseline and EIP-8141 (ORIGIN_SEMANTICS): both ended with status=SUCCESS and identical state_diff_hash & return_data"
+  },
+  "eip": "EIP-8141",
+  "eip_run": {
+    "gas_used": 25516,
+    "label": "post_eip_enabled",
+    "return_data": "0x",
+    "revert_reason": null,
+    "state_creation_ops": {
+      "code_deposit_bytes": 0,
+      "new_accounts_created": 0,
+      "sstore_zero_to_nonzero": 0,
+      "sstore_zero_to_nonzero_to_zero": 0
+    },
+    "state_diff_hash": "0x44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "status": "SUCCESS",
+    "success": true,
+    "trace_digest": "0xaec71849fc3c4dfd3f87b625ea2610d89f5a949ed28565cbea12ddfb7d4e3e55",
+    "trace_hit_eip_opcodes": [],
+    "trace_matched_selector": false,
+    "trace_reached_target": false,
+    "trace_step_count": 0
+  },
+  "finding_id": "LIVE-M10-MAINNET-EOA-EMPTY-CODE",
+  "live_binding": {
+    "cbor_stripped_bytecode_len": 0,
+    "onchain_code_hash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+    "pinned_block": 26578305,
+    "pinned_block_hash": "0x871bbfb1816af31134b5c8dc0451b23e98d3f899a355e82ed3dcc55a712c0aaf",
+    "raw_bytecode_len": 0,
+    "rpc_url": "https://mainnet.gateway.tenderly.co",
+    "source": "mainnet",
+    "sourcify_match": "none",
+    "target_address": "0x000000000000000000000000000000000000dead"
+  },
+  "mutant_control": {
+    "control_matches_baseline": true,
+    "control_trace_digest": "0xaec71849fc3c4dfd3f87b625ea2610d89f5a949ed28565cbea12ddfb7d4e3e55",
+    "description": "Re-ran with EIP rule disabled (control lane) on real Foundry Anvil EVM",
+    "executed": true
+  },
+  "proof_hash": "0x86b3d35d5149c5c43876f48bf9bb49dc24ac473661cad9f22968838b54cc1ce1",
+  "reachability": {
+    "cbor_metadata_stripped": true,
+    "dead_code_suspected": true,
+    "opcode_in_executable_code": false,
+    "opcode_in_raw_bytes": false,
+    "opcode_pcs": [],
+    "opcode_reachable_from_pc0": false,
+    "reachable_block_count": 0,
+    "selector_present_in_code": false,
+    "target_opcode": "ORIGIN"
+  },
+  "repro_command": "eip-refuter verify --finding fixtures/replay/LIVE-M10-MAINNET-EOA-EMPTY-CODE.json",
+  "schema_version": "1.0.0"
+}

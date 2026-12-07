@@ -1,0 +1,137 @@
+{
+  "backend": {
+    "command_argv": [
+      "anvil",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "0",
+      "--accounts",
+      "1",
+      "--hardfork",
+      "osaka",
+      "--steps-tracing",
+      "--base-fee",
+      "0",
+      "--silent",
+      "--timestamp",
+      "1765108800",
+      "--chain-id",
+      "1"
+    ],
+    "engine_binary": "anvil",
+    "engine_version": "anvil Version: 1.5.1-stable",
+    "hardfork": "osaka",
+    "is_real_evm": true,
+    "name": "foundry"
+  },
+  "baseline_run": {
+    "gas_used": 78233,
+    "label": "pre_eip_baseline",
+    "return_data": "0x00000000000000000000000000000000000000000000000000038d7ea4c68000",
+    "revert_reason": null,
+    "state_creation_ops": {
+      "code_deposit_bytes": 0,
+      "new_accounts_created": 1,
+      "sstore_zero_to_nonzero": 1,
+      "sstore_zero_to_nonzero_to_zero": 0
+    },
+    "state_diff_hash": "0xaa801fa89a5efd02d4e458c5d7dce550b5458d6b0db15d26196f5787b5f4e33a",
+    "status": "SUCCESS",
+    "success": true,
+    "trace_digest": "0xe301519196ab4acb085baf85c112bc88629eafeebe0ea33e77eb0b73d6f3952e",
+    "trace_hit_eip_opcodes": [
+      "CALL",
+      "GAS",
+      "SLOAD",
+      "SSTORE"
+    ],
+    "trace_matched_selector": true,
+    "trace_reached_target": true,
+    "trace_step_count": 164
+  },
+  "breakage_class": "ETH_RECEIVE_HOOK_BREAK",
+  "call_binding": {
+    "calldata_sha256": "0xf1c17a38e92be5c2febabd2fd023205575d01fb4126b30d6e13ecbbe61925a84",
+    "caller": "0x1111111111111111111111111111111111111111",
+    "fixture_contract": "EthPushCaller",
+    "origin": "0x1111111111111111111111111111111111111111",
+    "selector": "0x78ba2414"
+  },
+  "determinism_check": {
+    "baseline_digests": [
+      "0xe301519196ab4acb085baf85c112bc88629eafeebe0ea33e77eb0b73d6f3952e",
+      "0xe301519196ab4acb085baf85c112bc88629eafeebe0ea33e77eb0b73d6f3952e"
+    ],
+    "baseline_identical": true,
+    "eip_digests": [
+      "0x82b5fcedf0bf80b8a5cdf88cbe2784978325b32c469ceee13474d9d9b207b0c0",
+      "0x82b5fcedf0bf80b8a5cdf88cbe2784978325b32c469ceee13474d9d9b207b0c0"
+    ],
+    "eip_identical": true,
+    "repeat_runs": 2
+  },
+  "divergence_observed": {
+    "diverged": true,
+    "kind": "REVERT_ON_EIP",
+    "summary": "Baseline succeeded (gas=78233); EIP-8298 (ETH_RECEIVE_HOOK_BREAK) failed with status=REVERT reason='eth push reverted'"
+  },
+  "eip": "EIP-8298",
+  "eip_run": {
+    "gas_used": 31021,
+    "label": "post_eip_enabled",
+    "return_data": "0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000116574682070757368207265766572746564000000000000000000000000000000",
+    "revert_reason": "eth push reverted",
+    "state_creation_ops": {
+      "code_deposit_bytes": 0,
+      "new_accounts_created": 0,
+      "sstore_zero_to_nonzero": 0,
+      "sstore_zero_to_nonzero_to_zero": 0
+    },
+    "state_diff_hash": "0x44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "status": "REVERT",
+    "success": false,
+    "trace_digest": "0x82b5fcedf0bf80b8a5cdf88cbe2784978325b32c469ceee13474d9d9b207b0c0",
+    "trace_hit_eip_opcodes": [
+      "CALL",
+      "GAS"
+    ],
+    "trace_matched_selector": true,
+    "trace_reached_target": true,
+    "trace_step_count": 151
+  },
+  "finding_id": "LIVE-S05-EIP8298-ETH-RECEIVE-HOOK",
+  "live_binding": {
+    "cbor_stripped_bytecode_len": 361,
+    "onchain_code_hash": "0x225c7684138daf3bf03d90742d925d20034d1038351893b2f93a1dba5cf9332b",
+    "pinned_block": 0,
+    "pinned_block_hash": null,
+    "raw_bytecode_len": 414,
+    "rpc_url": null,
+    "source": "solidity_fixture",
+    "sourcify_match": null,
+    "target_address": "0x0000000000000000000000000000000000008299"
+  },
+  "mutant_control": {
+    "control_matches_baseline": true,
+    "control_trace_digest": "0xe301519196ab4acb085baf85c112bc88629eafeebe0ea33e77eb0b73d6f3952e",
+    "description": "Re-ran with EIP rule disabled (control lane) on real Foundry Anvil EVM",
+    "executed": true
+  },
+  "proof_hash": "0x57bbd5b1166c3b67e331bac06764d45827463f3d74d847f528b1beb4989a5ad3",
+  "reachability": {
+    "cbor_metadata_stripped": true,
+    "dead_code_suspected": false,
+    "opcode_in_executable_code": true,
+    "opcode_in_raw_bytes": true,
+    "opcode_pcs": [
+      124
+    ],
+    "opcode_reachable_from_pc0": true,
+    "reachable_block_count": 24,
+    "selector_present_in_code": true,
+    "target_opcode": "CALL"
+  },
+  "repro_command": "eip-refuter verify --finding fixtures/replay/LIVE-S05-EIP8298-ETH-RECEIVE-HOOK.json",
+  "schema_version": "1.0.0"
+}
